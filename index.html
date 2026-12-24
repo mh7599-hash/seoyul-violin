@@ -547,10 +547,18 @@
     .pill{ height:32px; }
   }
 
-  /* ================= REAL MODE (실전 연주) ================= */
+  /* ================= REAL MODE (실전 연주 v3 · 진짜 나무 바이올린) ================= */
   .real-bar{ display:none; }
-  .real-wrap{ display:none; position:relative; flex:1 1 auto; min-height:0; min-width:0; gap:6px; }
-  body.mode-real .real-wrap{ display:flex; }
+  .real-wrap{
+    display:none; position:relative; flex:1 1 auto; min-height:0; min-width:0; gap:0;
+    border-radius:20px; overflow:hidden;
+    background:var(--stage-bg);
+    border:2px solid rgba(231,170,120,.72);
+    box-shadow:0 10px 28px rgba(120,60,80,.22), inset 0 1px 0 rgba(255,255,255,.5);
+    transition:box-shadow .25s ease;
+  }
+  body.mode-real .real-wrap{ display:flex; flex-direction:row; }
+  body.mode-real.pose-portrait .real-wrap{ flex-direction:column; }
   body.mode-real .mode-row, body.mode-real .guide-row, body.mode-real .tool-row,
   body.mode-real .stage, body.mode-real #padWrap{ display:none !important; }
   body.mode-real #app{ padding:5px 6px 6px; gap:4px; }
@@ -571,36 +579,36 @@
   .real-guide{ flex:1 1 auto; min-width:0; font-size:11px; font-weight:800; color:var(--ink); letter-spacing:-.2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 3px; }
 
   .real-board, .real-bowpad{
-    position:relative; min-width:0; min-height:0; border-radius:18px; overflow:hidden;
-    border:2px solid rgba(231,170,120,.7);
-    box-shadow:0 8px 24px rgba(80,40,60,.20), inset 0 1px 0 rgba(255,255,255,.18);
-    transition:box-shadow .25s ease;
+    position:relative; min-width:0; min-height:0; overflow:hidden;
+    background:transparent; touch-action:none;
   }
-  .real-board{ flex:1.82 1 0; background:linear-gradient(160deg,#3a3138 0%, #211b22 52%, #120f14 100%); touch-action:none; }
-  .real-bowpad{ flex:1 1 0; background:linear-gradient(165deg, rgba(255,255,255,.90) 0%, rgba(255,238,246,.78) 55%, rgba(255,222,236,.80) 100%); touch-action:none; }
+  .real-board{ flex:1.82 1 0; }
+  .real-bowpad{ flex:1 1 0; }
   .real-board canvas, .real-bowpad canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; }
   #realBoardCanvas{ z-index:1; }
   #realBowCanvas{ z-index:1; }
   #realFxCanvas{ position:absolute; inset:0; width:100%; height:100%; z-index:6; pointer-events:none; display:block; }
-  body.real-sounding .real-board, body.real-sounding .real-bowpad{ animation:realFrame .5s ease-in-out infinite alternate; }
+  body.real-sounding .real-wrap{ animation:realFrame .5s ease-in-out infinite alternate; }
+  body.real-sounding .avatar .av-ring{ animation:avBeat .5s ease-in-out infinite alternate !important; }
   @keyframes realFrame{
-    from{ box-shadow:0 8px 24px rgba(80,40,60,.20), 0 0 0 1px rgba(231,170,120,.35), inset 0 1px 0 rgba(255,255,255,.18); }
-    to{ box-shadow:0 8px 28px rgba(200,120,90,.38), 0 0 22px rgba(255,186,140,.85), 0 0 0 2px rgba(255,214,170,.9), inset 0 1px 0 rgba(255,255,255,.3); }
+    from{ box-shadow:0 10px 28px rgba(120,60,80,.22), 0 0 0 1px rgba(231,170,120,.35), inset 0 1px 0 rgba(255,255,255,.5); }
+    to{ box-shadow:0 10px 30px rgba(200,120,90,.36), 0 0 26px rgba(255,186,140,.85), 0 0 0 2.5px rgba(255,214,170,.95), inset 0 1px 0 rgba(255,255,255,.6); }
   }
   .rb-top{ position:absolute; left:12px; right:12px; top:8px; z-index:3; display:flex; align-items:center; gap:6px; pointer-events:none; }
-  .rb-guide{ flex:1 1 auto; min-width:0; font-size:11px; font-weight:800; color:#ffe9d2; letter-spacing:-.2px; text-shadow:0 1px 3px rgba(0,0,0,.65); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .rb-pos{ pointer-events:auto; flex:none; height:24px; padding:0 8px; border-radius:8px; font-size:10px; font-weight:800; border:1px solid rgba(231,170,120,.65); background:rgba(255,255,255,.14); color:#ffe6cf; cursor:pointer; white-space:nowrap; }
-  .rb-pos:active{ transform:translateY(1px); }
-  .rb-hint{ position:absolute; left:50%; bottom:5px; transform:translateX(-50%); z-index:3; font-size:10px; font-weight:700; color:rgba(255,233,210,.85); white-space:nowrap; pointer-events:none; text-shadow:0 1px 2px rgba(0,0,0,.6); transition:opacity .5s; }
+  .rb-guide{ flex:1 1 auto; min-width:0; font-size:11px; font-weight:800; color:var(--ink); letter-spacing:-.2px; text-shadow:0 1px 0 rgba(255,255,255,.75); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rb-pos, .rb-pose{ pointer-events:auto; flex:none; height:24px; padding:0 8px; border-radius:8px; font-size:10px; font-weight:800; border:1px solid rgba(200,130,90,.7); background:rgba(255,255,255,.78); color:#7a4a2c; cursor:pointer; white-space:nowrap; }
+  .rb-pose{ background:linear-gradient(180deg, #fff2e2 0%, #ffd9b8 100%); }
+  .rb-pos:active, .rb-pose:active{ transform:translateY(1px); }
+  .rb-hint{ position:absolute; left:50%; bottom:5px; transform:translateX(-50%); z-index:3; font-size:10px; font-weight:700; color:rgba(122,74,44,.92); white-space:nowrap; pointer-events:none; text-shadow:0 1px 0 rgba(255,255,255,.8); transition:opacity .5s; }
   .rb-hint.off{ opacity:0; }
-  .rb-rot{ display:none; position:absolute; left:50%; top:34px; transform:translateX(-50%); z-index:4; pointer-events:none; font-size:10px; font-weight:800; padding:4px 11px; border-radius:999px; background:rgba(40,26,34,.6); color:#fff3e3; border:1px solid rgba(255,220,180,.55); white-space:nowrap; }
-  .bp-top{ position:absolute; left:0; right:0; bottom:3px; z-index:3; text-align:center; font-size:9.5px; font-weight:800; color:var(--ink-soft); letter-spacing:-.2px; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px; opacity:.85; }
+  .rb-rot{ display:none; position:absolute; left:50%; top:34px; transform:translateX(-50%); z-index:4; pointer-events:none; font-size:10px; font-weight:800; padding:4px 11px; border-radius:999px; background:rgba(255,255,255,.82); color:#8a4a2a; border:1px solid rgba(231,170,120,.75); white-space:nowrap; }
+  @media (orientation: portrait){ body.pose-portrait .rb-rot{ display:block; } }
+  .bp-top{ position:absolute; left:0; right:0; bottom:3px; z-index:3; text-align:center; font-size:9.5px; font-weight:800; color:var(--ink-soft); letter-spacing:-.2px; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 6px; opacity:.9; }
   .set-section{ font-size:11.5px; font-weight:800; letter-spacing:.4px; color:var(--label); margin:4px 2px -2px; }
+  .ver-tag{ text-align:center; font-size:10px; font-weight:800; color:var(--muted); letter-spacing:.3px; margin-top:6px; }
   @media (orientation: portrait){
-    body.mode-real .real-wrap{ flex-direction:column; gap:5px; }
-    .real-board{ flex:1.28 1 0; }
-    .real-bowpad{ flex:1 1 0; }
-    .rb-rot{ display:block; }
+    body.mode-real .real-board{ flex:1.28 1 0; }
+    body.mode-real .real-bowpad{ flex:1 1 0; }
     .rb-hint{ display:none; }
   }
   @media (max-width: 700px){
@@ -612,12 +620,13 @@
     .real-seg button{ padding:0 7px; font-size:10.5px; min-height:26px; }
     .real-guide{ font-size:10px; }
     .rb-guide{ font-size:10px; }
-    .rb-pos{ height:22px; font-size:9px; padding:0 6px; }
+    .rb-pos, .rb-pose{ height:22px; font-size:9px; padding:0 6px; }
     .bp-top{ font-size:9px; }
   }
   @media (max-width: 470px){
     .real-guide{ display:none; }
     .real-song{ width:28px; }
+    .bp-top{ display:none; }
   }
   @media (orientation: landscape) and (max-height: 480px){
     body.mode-real #app{ padding:4px 5px 5px; gap:3px; }
@@ -626,6 +635,8 @@
     body.mode-real .top-btn{ height:27px; padding:0 6px; font-size:10px; }
     .real-seg button{ min-height:25px; font-size:10.5px; padding:0 8px; }
     .rb-hint{ font-size:9px; }
+    .rb-top{ top:4px; left:8px; right:8px; }
+    .bp-top{ display:none; }
   }
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
@@ -937,13 +948,14 @@
       <div class="rb-top">
         <div class="rb-guide" id="realBoardGuide">🎵 곡을 고르면 다음 칠 현·손가락을 반짝 알려드려요</div>
         <button id="realPosBtn" class="rb-pos" title="포지션 넓이 바꾸기">1포 · 0~7</button>
+        <button id="realPoseBtn" class="rb-pose" title="가로/세로 파지 자세 바꾸기">↔ 가로 자세</button>
       </div>
-      <div class="rb-hint" id="realBoardHint">👈 왼손: 현을 누르고 미끄러뜨려 보세요 · 톡 치면 피치카토</div>
+      <div class="rb-hint" id="realBoardHint">👈 왼손: 지판을 누르고 미끄러뜨려 보세요 · 톡 치면 피치카토</div>
       <div class="rb-rot" id="realRotChip">🔄 가로로 돌리면 더 넓어요</div>
     </div>
     <div class="real-bowpad" id="realBowPad" aria-label="전용 활 긋기 패드">
       <canvas id="realBowCanvas"></canvas>
-      <div class="bp-top">🏹 오른손 활 패드 · 위아래로 그어요 · 옆으로 옮기면 현 이동</div>
+      <div class="bp-top" id="realBowTop">🏹 오른손: 현 위를 위아래로 그으면 나무 활이 따라와요</div>
     </div>
     <canvas id="realFxCanvas"></canvas>
   </section>
@@ -1055,6 +1067,7 @@
       </div>
     </div>
     <div class="set-foot"><button class="btn small" id="setReset">↺ 설정 처음으로</button></div>
+    <div class="ver-tag">v3.0 · 진짜 나무 바이올린 (마법 활 · 5공명 울림)</div>
   </div>
 </div>
 
@@ -1311,7 +1324,7 @@ const STICKERS = [
 const LS_SET = 'seoyul_violin_settings_v1';
 const LS_PROG = 'seoyul_violin_progress_v1';
 const LS_THEME = 'seoyul_violin_theme_v1';
-const DEFAULT_SETTINGS = { theme:'pink', mode:'touch', timbre:'classic', showTapes:true, nameMode:'solfege', bowSens:10, reverb:32, volume:80, muted:false, glissando:true, pizzAssist:true };
+const DEFAULT_SETTINGS = { theme:'pink', mode:'touch', timbre:'classic', showTapes:true, nameMode:'solfege', bowSens:10, reverb:32, volume:80, muted:false, glissando:true, pizzAssist:true, realPose:'auto' };
 const S = Object.assign({}, DEFAULT_SETTINGS);
 function loadSettings(){
   const saved = lsGet(LS_SET, null);
@@ -1327,6 +1340,7 @@ function loadSettings(){
     if (typeof saved.reverb === 'number') S.reverb = clamp(saved.reverb, 0, 100);
     if (typeof saved.volume === 'number') S.volume = clamp(saved.volume, 0, 100);
     if (typeof saved.muted === 'boolean') S.muted = saved.muted;
+    if (['auto','landscape','portrait'].indexOf(saved.realPose) >= 0) S.realPose = saved.realPose;
   } else {
     const th = lsGet(LS_THEME, null);
     if (typeof th === 'string' && ['pink','lavender','mint','darkwood'].indexOf(th) >= 0) S.theme = th;
@@ -1355,14 +1369,20 @@ let voiceSeq = 0;
 function freqOf(m){ return 440 * Math.pow(2, (m - 69) / 12); }
 
 function makeImpulse(ctx, dur, decay){
+  /* 합성 홀 잔향 임펄스 응답: 좌우 데코릴레이션 + 초기 반사 + 지수 감쇠 테일 */
   const rate = ctx.sampleRate, len = Math.floor(rate * dur);
   const buf = ctx.createBuffer(2, len, rate);
+  const early = [[0.011, 0.50], [0.019, 0.40], [0.031, 0.30], [0.047, 0.24], [0.068, 0.18], [0.093, 0.12]];
   for (let ch = 0; ch < 2; ch++){
     const d = buf.getChannelData(ch);
     for (let i = 0; i < len; i++){
       const t = i / len;
-      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, decay) * (1 - Math.exp(-i / (rate * 0.012)));
+      d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, decay) * (1 - Math.exp(-i / (rate * 0.018)));
     }
+    early.forEach(function(e, k){
+      const idx = Math.floor((e[0] + ch * 0.0023 + k * 0.0006) * rate);
+      if (idx < len) d[idx] += (k % 2 ? -1 : 1) * e[1] * (ch ? 0.88 : 1);
+    });
   }
   return buf;
 }
@@ -1386,7 +1406,7 @@ function ensureAudio(){
   comp.threshold.value = -16; comp.knee.value = 16; comp.ratio.value = 4; comp.attack.value = 0.004; comp.release.value = 0.22;
   bus = ac.createGain();
   dryGain = ac.createGain(); dryGain.gain.value = 0.92;
-  reverb = ac.createConvolver(); reverb.buffer = makeImpulse(ac, 1.7, 2.6);
+  reverb = ac.createConvolver(); reverb.buffer = makeImpulse(ac, 2.2, 2.02);
   wetGain = ac.createGain(); wetGain.gain.value = (S.reverb / 100) * 0.9;
   bus.connect(dryGain); dryGain.connect(masterGain);
   bus.connect(reverb); reverb.connect(wetGain); wetGain.connect(masterGain);
@@ -1411,6 +1431,13 @@ function applyVolume(){
 }
 function applyReverb(){ if (ac && wetGain) wetGain.gain.setTargetAtTime((S.reverb / 100) * 0.9, ac.currentTime, 0.05); }
 
+function audioGraphInfo(){
+  const v = (function(){ for (let i = 0; i < 4; i++){ const st = real.voiceState[i]; if (st && st.voice && st.voice.graph) return st.voice.graph(); } return null; })();
+  return { hasCtx: !!ac, sampleRate: ac ? ac.sampleRate : 0,
+    reverb: { convolver: !!(reverb && reverb.buffer), irDur: (reverb && reverb.buffer) ? +reverb.buffer.duration.toFixed(2) : 0,
+      irChannels: (reverb && reverb.buffer) ? reverb.buffer.numberOfChannels : 0, wet: wetGain ? +wetGain.gain.value.toFixed(3) : 0 },
+    compressor: !!comp, formantBank: REAL_FORMANTS.map(function(m){ return m[0]; }), realVoiceGraph: v };
+}
 /* ---- voice clips (embedded mp3, base64) ---- */
 const VOICE_B64 = {
   do: "SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuMTAyAAAAAAAAAAAAAAD/84TAAAAAAAAAAAAASW5mbwAAAA8AAAATAAAJqAAgICAgICwsLCwsOTk5OTlFRUVFRUVSUlJSUl5eXl5eampqamp3d3d3d3eDg4ODg5CQkJCQnJycnJypqampqam1tbW1tcHBwcHBzs7Ozs7a2tra2trn5+fn5/Pz8/Pz//////8AAAAATGF2YzYzLjEuAAAAAAAAAAAAAAAAJAMAAAAAAAAACaivXfpjAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD/81TEABc5vnAFSTAAAyfhC10bZACZOkKGFwuG5BcNk7c//OIiPd2xNO//+13viCEPGPrEAAQcABGHk097xHu7/i9/93RABgNPwQQiNYgACGXZgDAaZQEOUDBQMLB/KHPwx/6jhR3/+IAwucUoStMp4blCjkKjoY//81TEDhtaUrQBmFgAjLJXvkkrnZk8aPafOtcfe80L5MCs6cIBFs2tdKuuHdTMrKJnThvqHs87/2MWJ8rjsntLVUh1xxKRcPhCgBlBInpJ5sbE0qPOUNGGpktznI2HO07/+Ofv/7cvH/W+9jFVPcbljUdFF2Q3YzT/81TECxkJit0f2EACuFkaXcq18KaKVrHcLG3xe5+opI4k8ICojB85sqo6v5p+Kjva365nW7l5mFuHhKmaj///6RRY/mjgZCYQCYiUEwSBlQcLTQ6RXpCfvywdU93//W0OqOnkf8eqHGzHIrPSq3FkgDHPAIiW6Ez/81TEERfJ4pwq3opYBlsMGBAAWsdQMn3et2mMoyGKZAapR0muXX9hUU7+vsQHIqLtEgJ6jxNX+flQYQqDmGFCYmLpU8inRCnh8SFFWu///4kPmEXf////7EX3VeQBi3Z7Zt/wCykVbFZBgABfKpR5SwVGBrDRVJT/81TEHB2xcs5ehhI0g7MMoLOKbsly5nggCpnPZGBYrAkl8FBQmkzmrgOPCVbPGH3N/+dL/EFsnwdIz80nJTfu6xsVDqYvLtFgwtoeB8PmRAQcYID0INItf//mntiNXXHPJiVAGWdRrYIwA+uWeTloNm7YCyJmzBj/81TEEBr5gqis1hKJyTw5Ro6O84x0wQ0WA8iEsYOaWAxqIr9QA5DpwAAEOOJyB4pIzorOHSA+TonPPoeskug+Zcb+/f/VRy8+ppjCd1KKJ6BNIiISUhRIv3/FwF7TSWSORaTFB3Tj7BSADEAQ5dzxWWltNLafIGn/81TEDxZZYqlM2wbJWcCsEQaJAzdgoEGJEwgQTIhMHA1eDpeGgHjJcTFBKeuVE8VnXjUneShQz+QDtk7ffsY/+tvDpBSY2h0KTCgV5pRqd2KKYk/v/b9V0AKuRKW0Bo0cVth3N91DzE8SK+rJ2YQ2HAqNR4e36PL/81TEIBe4gsmeFhgP1T1Pq7UqFAzwoN/GEUCwobFikUJL/onMFwOhiUudb9s13hT8//kYuAN6y/+Hf3f/v6FyHPe6L/gq1QYEQzv20ALdtiUtoGoSIfM0rc9V4asFgli/qxpR4zYLLC+4D+JXAZ1ZWKKYYcMLQqj/81TELBfK1sG/TxADCrlUjmZ2Q5FZjI9Hdv5DChJxpTBndmVfy5XIdi2ZUmvWgUqFtVv///6oXX//lZwziTssVb5ALJLLrvdttXAEABPxxmJhARQVCMdoGTqpmUgBWDklARICdMhY5CAUacTY7BBxcAa9jMGIaCT/81TENyTSHoW/maAAzSNlR5L5uZpHy6+vJ9RPmROMtE8iiq7uXi4aE4eJ9bqU6RwokRJUkD0XITolMNsHaO8eB1CggBQSRFi8YIKSSUpKs8maE2W1poG6VJNa2Za1f+YGinARxc7//+QVQDutTyy7ABc4ushLMlj/81TEDhD4qkgB2RAACfy8iV5eYRgILLSLrJ0zlqD4epst4j1goZ44MG7Ahtd6ESc0IFlXxQj0P71XWf239Fv9fr/eDUgsO75VRCUhqVKJ4oEMXA8NA7uJHUaI4YUk08bVs0ZlQmJrEdWUyYok93OqpioSeyk5vY//81TENRa5IkgoewZJPL2hARVKIulQJjLPU7XQyZ23d/f/N+5h5G0k1YOwOn//Ks//f/sdkEYWqtumTx4ehyD1HEEMioPr7BmQMVB+bGObVmZSv/DJFRahta+nJsbf/CEAaWaPBAcEhoLHv227vZrQUPLS4SigwaD/81TERRI5MkwqewYQkChYQkmpJI4wAGhD74RPiFR6VLoei0r4cEzBype1LOgsHO1lWHFRDcjhm3RUB5CoMC+/32RHapDRJ8/b/BoqiQaCjBgSNPaJxv1W7IWqHgI+m0sbTPCFc8SOBsjJjxOMGsZ6rN0YQWp+12b/81TEZxJRtmB+UkYsbxJERq1vnyH/dTzB1TLNa+ZkgvTjq1I2i1SXR6SXdEpsdGBcOhpIKBsSQUEwFBWEAKJg2OEhoXCQQBMO60M/9XXVCRKBFfdbAVYYF8S3SoB5NkgpwA8EcJGbg5S180zmdNQcbPQzFbNLbLb/81TEiBeJ1kQKekYUZHxSyIlKalen3tvds+mpaHrp+VOmr5zjzlX8pPl+lzhYyoY8y1F////QS5p3kbG4y7IOLhqDAJ6HBGhOdk60G8RvXEXLZUlY3MXiAan8bb6zq3+9Bj7BzS5ZBy8mODNJ1wzhgcDSjwoOahv/81TElBS6gjwAewYQMLXQ+IZy3NKuAblNJ7nVIRA2FLmPaqpPcLMCrxICJydaAFCk18GLBPjM8oIWySuEQxooFYjgbUECR4qCZf66ZZFsBlke1WcSWy/dlQpSuwp2LQGthS7t83AQ6EoLfVtVYBY4Cirod2+aes7/81TErBXRDkAAwwbE/6pMQU1FNC4xIChhbHBoYSAMkSybTXfiFAaAQxJ7AESZSLI+tIsBWaGcf49nr//2vStLf/F//1Jb//xhF36mf/TVTEFNRTQuMSAoYWxwaGEgMClVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/81TEvxVxSkQAwYTgVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/81TExQwIFkkeSIIAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=",
@@ -1493,7 +1520,7 @@ function createBowedVoice(midi, timbre, velocity){
   const formant = ac.createGain(); formant.gain.value = 1;
   const modes = isCello
     ? [[170,3.2,.5],[300,4,.55],[640,3.8,.45],[1500,4,.26]]
-    : [[280,3.4,.48],[480,4.4,.55],[1050,3.8,.46],[2400,4.4,.3]];
+    : REAL_FORMANTS;
   modes.forEach(function(m){
     const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = m[0]; bp.Q.value = m[1];
     const gv = ac.createGain(); gv.gain.value = m[2];
@@ -1534,6 +1561,134 @@ function createBowedVoice(midi, timbre, velocity){
       oscs.forEach(function(o){ try{ o.stop(now + releaseSec * 2.2); }catch(e){} });
       try{ nz.stop(now + releaseSec * 2.2); }catch(e){}
       setTimeout(function(){ try{ out.disconnect(); }catch(e){} if (voice.onended) voice.onended(); }, (releaseSec * 2.2 + 0.15) * 1000);
+    }
+  };
+  return voice;
+}
+
+/* ---- continuous-pitch bowed voice (per string) · v3 realistic engine ---- */
+const REAL_FORMANTS = [[280, 3.2, 0.42], [460, 4.6, 0.52], [560, 4.0, 0.40], [1100, 3.8, 0.42], [2400, 4.4, 0.30]];
+function createRealVoice(){
+  if (!ensureAudio()) return null;
+  const t0 = ac.currentTime;
+  const out = ac.createGain(); out.gain.value = 0.0001;
+  const srcMix = ac.createGain(); srcMix.gain.value = 1;
+  const oscs = [];
+  function addOsc(type, mul, g, det){
+    const o = ac.createOscillator(); o.type = type; o.frequency.value = 440 * mul; o.detune.value = det || 0;
+    const gg = ac.createGain(); gg.gain.value = g; o.connect(gg); gg.connect(srcMix); o.start(t0);
+    oscs.push({ o: o, mul: mul }); return o;
+  }
+  /* bowed-string harmonic source */
+  addOsc('sawtooth', 1, 0.30, -5);
+  addOsc('sawtooth', 1, 0.27, 6);
+  addOsc('triangle', 2, 0.13, 0);
+  addOsc('sine', 1, 0.30, 0);
+  addOsc('sawtooth', 3, 0.05, 3);
+  /* soft waveshaper adds Helmholtz-like upper harmonics as bow speed grows */
+  const shaper = ac.createWaveShaper();
+  (function(){
+    const n = 1024, curve = new Float32Array(n);
+    for (let i = 0; i < n; i++){ const x = (i / (n - 1)) * 2 - 1; curve[i] = Math.tanh(x * 1.9) * 0.82; }
+    shaper.curve = curve; shaper.oversample = '2x';
+  })();
+  const drive = ac.createGain(); drive.gain.value = 0.9;
+  srcMix.connect(drive); drive.connect(shaper);
+  /* rosin friction noise: two band-passed noise bands that follow bow speed */
+  const nz = ac.createBufferSource(); nz.buffer = noiseBuf; nz.loop = true;
+  const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 3200; nf.Q.value = 0.75;
+  const nf2 = ac.createBiquadFilter(); nf2.type = 'bandpass'; nf2.frequency.value = 900; nf2.Q.value = 1.4;
+  const ng = ac.createGain(); ng.gain.value = 0.0006;
+  const ngLow = ac.createGain(); ngLow.gain.value = 0.0004;
+  nz.connect(nf); nf.connect(ng); ng.connect(shaper);
+  nz.connect(nf2); nf2.connect(ngLow); ngLow.connect(srcMix);
+  nz.start(t0);
+  /* brightness low-pass + high-pass */
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6; lp.frequency.value = 2400;
+  shaper.connect(lp);
+  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 85; lp.connect(hp);
+  /* violin body resonance formant bank (~280 / 460 / 560 / 1100 / 2400 Hz) */
+  const formant = ac.createGain(); formant.gain.value = 1;
+  const formantNodes = [];
+  REAL_FORMANTS.forEach(function(m){
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = m[0]; bp.Q.value = m[1];
+    const gv = ac.createGain(); gv.gain.value = m[2];
+    hp.connect(bp); bp.connect(gv); gv.connect(formant);
+    formantNodes.push({ bp: bp, gv: gv, f: m[0], q: m[1], g: m[2] });
+  });
+  const dryPath = ac.createGain(); dryPath.gain.value = 0.42; hp.connect(dryPath); dryPath.connect(formant);
+  /* bow position tone (Sul Tasto ↔ Sul Ponticello) */
+  const loShelf = ac.createBiquadFilter(); loShelf.type = 'lowshelf'; loShelf.frequency.value = 420; loShelf.gain.value = 0;
+  const hiShelf = ac.createBiquadFilter(); hiShelf.type = 'highshelf'; hiShelf.frequency.value = 2300; hiShelf.gain.value = 0;
+  formant.connect(loShelf); loShelf.connect(hiShelf); hiShelf.connect(out); out.connect(bus);
+  /* vibrato LFO (rate + depth) */
+  const lfo = ac.createOscillator(); lfo.frequency.value = 5.6;
+  const lfoGain = ac.createGain(); lfoGain.gain.value = 0;
+  lfo.connect(lfoGain); oscs.forEach(function(x){ lfoGain.connect(x.o.detune); }); lfo.start(t0);
+  let stopped = false;
+  const voice = {
+    id: ++voiceSeq, midi: 69, timbre: 'real', bowed: true, kind: 'real', v3: true,
+    _bright: 0.5, _baseCut: 2000, _pos: 0.5, _bowLv: 0,
+    setFrequency: function(f, glide){
+      const now = ac.currentTime;
+      voice.midi = 69 + 12 * Math.log2(f / 440);
+      const tc = glide == null ? 0.02 : glide;
+      oscs.forEach(function(x){ try{ x.o.frequency.setTargetAtTime(f * x.mul, now, tc); }catch(e){} });
+      const cut = clamp(f * 6.2, 900, 6400);
+      voice._baseCut = cut;
+      try{ lp.frequency.setTargetAtTime(cut * (0.5 + voice._bright * 1.05), now, 0.05); }catch(e){}
+    },
+    setBowPosition: function(pos){
+      if (stopped) return;
+      const p = clamp(pos == null ? 0.5 : pos, 0, 1);
+      voice._pos = p;
+      const now = ac.currentTime;
+      try{ hiShelf.gain.setTargetAtTime(-9 + p * 18, now, 0.07); }catch(e){}
+      try{ loShelf.gain.setTargetAtTime(4.5 - p * 9, now, 0.07); }catch(e){}
+      try{ formantNodes[4].gv.gain.setTargetAtTime(0.20 + p * 0.34, now, 0.07); }catch(e){}
+      try{ formantNodes[2].gv.gain.setTargetAtTime(0.52 - p * 0.20, now, 0.07); }catch(e){}
+      try{ ng.gain.setTargetAtTime(Math.max(0.0004, (0.045 + p * 0.05) * voice._bowLv), now, 0.06); }catch(e){}
+    },
+    setBow: function(level, brightness, bowNoise){
+      if (stopped) return;
+      const now = ac.currentTime;
+      voice._bright = brightness == null ? 0.5 : clamp(brightness, 0, 1);
+      const lv = Math.max(0, level || 0);
+      voice._bowLv = Math.max(0, bowNoise == null ? lv : bowNoise);
+      try{ out.gain.setTargetAtTime(Math.max(0.0001, lv * 0.78), now, 0.03); }catch(e){}
+      try{ lp.frequency.setTargetAtTime(voice._baseCut * (0.42 + voice._bright * 1.12), now, 0.05); }catch(e){}
+      try{ drive.gain.setTargetAtTime(0.7 + voice._bright * 0.9, now, 0.05); }catch(e){}
+      try{ ng.gain.setTargetAtTime(Math.max(0.0004, (0.045 + voice._pos * 0.05) * voice._bowLv), now, 0.05); }catch(e){}
+      try{ ngLow.gain.setTargetAtTime(Math.max(0.0003, 0.035 * voice._bowLv), now, 0.05); }catch(e){}
+    },
+    attack: function(power){
+      if (stopped) return;
+      const now = ac.currentTime, p = clamp(power == null ? 1 : power, 0.2, 1.6);
+      try{ ng.gain.cancelScheduledValues(now); ng.gain.setTargetAtTime(0.13 * p, now, 0.012); }catch(e){}
+      try{ lp.frequency.cancelScheduledValues(now); lp.frequency.setTargetAtTime(voice._baseCut * 2.0, now, 0.015); }catch(e){}
+    },
+    setVibrato: function(cents, rate){
+      if (stopped) return;
+      try{ lfoGain.gain.setTargetAtTime(clamp(cents || 0, 0, 140), ac.currentTime, 0.05); }catch(e){}
+      if (rate){ try{ lfo.frequency.setTargetAtTime(clamp(rate, 3.2, 9.5), ac.currentTime, 0.09); }catch(e){} }
+    },
+    gainValue: function(){ return out.gain.value; },
+    graph: function(){
+      return { formants: formantNodes.map(function(x){ return x.f; }), formantCount: formantNodes.length,
+        rosin: true, rosinGain: +ng.gain.value.toFixed(5), rosinLowGain: +ngLow.gain.value.toFixed(5),
+        shaper: true, drive: +drive.gain.value.toFixed(3),
+        lpFreq: +lp.frequency.value.toFixed(1), loShelf: +loShelf.gain.value.toFixed(2), hiShelf: +hiShelf.gain.value.toFixed(2),
+        pos: +voice._pos.toFixed(3), vibratoCents: +lfoGain.gain.value.toFixed(2), vibratoRate: +lfo.frequency.value.toFixed(2),
+        gain: +out.gain.value.toFixed(4), reverb: !!(ac && reverb) };
+    },
+    release: function(){
+      if (stopped) return; stopped = true;
+      const now = ac.currentTime;
+      try{ out.gain.cancelScheduledValues(now); out.gain.setTargetAtTime(0.0001, now, 0.05); }catch(e){}
+      try{ lfo.stop(now + 0.42); }catch(e){}
+      oscs.forEach(function(x){ try{ x.o.stop(now + 0.42); }catch(e){} });
+      try{ nz.stop(now + 0.42); }catch(e){}
+      setTimeout(function(){ try{ out.disconnect(); }catch(e){} if (voice.onended) voice.onended(); }, 520);
     }
   };
   return voice;
@@ -2086,6 +2241,12 @@ function moveTouchPointer(ptr, sx){
       if (ptr.voice && ptr.voice.setVibrato) ptr.voice.setVibrato(36);
       noteSub.textContent = '💖 비브라토! ' + TUNING[ptr.string].id + '현 ' + fingerText(ptr.semi);
       spawnVibratoHearts(ptr);
+      ptr.lastVibFx = performance.now();
+    }
+    if (performance.now() - (ptr.lastVibFx || 0) > 110){
+      ptr.lastVibFx = performance.now();
+      spawnVibratoHearts(ptr);
+      if (ptr.voice && ptr.voice.setVibrato) ptr.voice.setVibrato(clamp(22 + (mx - mn) * 1.2, 22, 60));
     }
   }
 }
@@ -2915,11 +3076,33 @@ function finishGame(){
 /* =====================================================================
    REAL MODE (실전 연주) — 양손 멀티터치 프렛리스 지판 + 전용 활 패드
    ===================================================================== */
+/* =====================================================================
+   REAL MODE v3 · 진짜 나무 바이올린 (실전 연주)
+   - 가로 자세: 왼쪽 에보니 지판(왼손) + 오른쪽 나무 바디/브릿지/활(오른손)
+   - 세로 자세: 위쪽 지판(왼손) + 아래쪽 바디/브릿지, 가로로 긋는 활
+   - 손가락을 따라 움직이는 페르남부코 나무 활 + 현 진동 파형
+   ===================================================================== */
 const REAL_POS = [
   { name:'1포지션', max:7,  short:'1포 · 0~7' },
   { name:'2포지션', max:12, short:'2포 · 0~12' },
   { name:'3포지션', max:17, short:'3포 · 0~17' }
 ];
+/* u = 악기 길이 방향(0 스크롤 ~ 1 엔드핀), v = 현 방향(0 G현 ~ 3 E현) */
+const RUV = { NUT: 0.205, FB0: 0.25, FB1: 0.52, FBEND: 0.585, BODY0: 0.580, BRIDGE: 0.830, TAIL0: 0.888, TAIL1: 0.972, BOW0: 0.598, BOW1: 0.812, END: 0.990 };
+const REAL_THEME_BG = {
+  pink: ['#fff8fc', '#ffe9f2', '#ffd8e6'],
+  lavender: ['#fbf9ff', '#eee8ff', '#dcd2fb'],
+  mint: ['#f7fffb', '#e0f9ef', '#c9f0e1'],
+  darkwood: ['#33261f', '#221815', '#150f0d']
+};
+/* 바디 반폭(v 단위) 프로파일: 상단(넥 쪽) → C-바우트(허리) → 하단(브릿지/턱받침 쪽) */
+const REAL_BODY_TABLE = [
+  [0.580, 0.00], [0.583, 0.27], [0.590, 0.50], [0.604, 0.65], [0.628, 0.78], [0.658, 0.84], [0.684, 0.81], [0.700, 0.74],
+  [0.707, 0.70], [0.712, 0.75], [0.718, 0.65], [0.732, 0.61], [0.752, 0.61], [0.770, 0.64], [0.780, 0.70], [0.786, 0.75],
+  [0.792, 0.70], [0.802, 0.78], [0.816, 0.87], [0.842, 0.94], [0.876, 0.99], [0.910, 1.00], [0.945, 0.95], [0.970, 0.84],
+  [0.985, 0.67], [0.993, 0.43], [0.996, 0.00]
+];
+
 const realWrapEl = $('#realWrap');
 const realBoardEl = $('#realBoard');
 const realBowEl = $('#realBowPad');
@@ -2933,20 +3116,28 @@ const realGuideChip = $('#realGuideChip');
 const realBoardGuide = $('#realBoardGuide');
 const realPosBtn = $('#realPosBtn');
 const realBoardHint = $('#realBoardHint');
+const realPoseBtn = $('#realPoseBtn');
+const realBowTop = $('#realBowTop');
 
 const real = {
   active: false, posIdx: 0, range: 7,
+  pose: 'landscape', poseMode: 'auto',
   fingers: new Map(),
   voiceState: [0, 1, 2, 3].map(function(){
-    return { voice: null, level: 0, midi: TUNING[0].open, semi: 0, freq: freqOf(TUNING[0].open), pressed: false, wasSounding: false, silentT: 0, loggedFreq: 0 };
+    return { voice: null, level: 0, midi: TUNING[0].open, semi: 0, freq: freqOf(TUNING[0].open), pressed: false, wasSounding: false, silentT: 0, loggedFreq: 0,
+      pos: 0.5, vibCents: 0, vibRate: 5.6, natVib: 0, soundT: 0, vibAmp: 0, vibRateHz: 8, dyn: 0 };
   }),
   bowPtrs: new Map(),
-  laneLevel: [0, 0, 0, 0], laneFlash: [0, 0, 0, 0],
-  dir: 1, dirFlips: 0, dirFlipT: 0,
+  laneLevel: [0, 0, 0, 0], laneFlash: [0, 0, 0, 0], lanePos: [0.5, 0.5, 0.5, 0.5], lanePosW: [0, 0, 0, 0],
+  dir: 1, dirFlips: 0, dirFlipT: -9999,
   particles: [],
   freqLog: [], lastFreqLogT: 0,
   lastPizz: null, lastNote: null,
-  sounding: false, hintOff: false
+  sounding: false, hintOff: false,
+  bowDraw: { x: 0, y: 0, u: RUV.BOW0, across: null, posFrac: 0.5, active: false },
+  bowActiveT: -9999,
+  cache: { key: '', cv: null, dpr: 1, w: 0, h: 0 },
+  perfOn: false, perf: {}
 };
 for (let i = 0; i < 4; i++){
   real.voiceState[i].midi = TUNING[i].open;
@@ -2954,124 +3145,84 @@ for (let i = 0; i < 4; i++){
   real.voiceState[i].loggedFreq = real.voiceState[i].freq;
 }
 
-/* ---- geometry helpers ---- */
-function realBoardGeom(){
-  const w = realBoardEl.clientWidth, h = realBoardEl.clientHeight;
-  const topPad = 30, botPad = 16;
-  const rowH = Math.max(20, (h - topPad - botPad) / 4);
-  const x0 = Math.max(34, w * 0.075);
-  const x1 = w - Math.max(14, w * 0.03);
-  return { w: w, h: h, topPad: topPad, botPad: botPad, rowH: rowH, x0: x0, x1: x1,
-    yOf: function(i){ return topPad + rowH * (i + 0.5); } };
+/* ---- pose (가로/세로 파지 자세) ---- */
+function realResolvePose(){
+  if (S.realPose === 'landscape' || S.realPose === 'portrait') return S.realPose;
+  return (window.innerWidth >= window.innerHeight) ? 'landscape' : 'portrait';
 }
-function realSemiToX(semi, g){ return g.x0 + clamp(semi / real.range, 0, 1) * (g.x1 - g.x0); }
-function realXToSemi(x, g){ return clamp((x - g.x0) / Math.max(1, g.x1 - g.x0), 0, 1) * real.range; }
-function realStringAtY(y, g){ return clamp(Math.floor((y - g.topPad) / g.rowH), 0, 3); }
-function realBowGeom(){
-  const w = realBowEl.clientWidth, h = realBowEl.clientHeight;
-  const topPad = 24, botPad = 20, laneW = w / 4;
-  return { w: w, h: h, topPad: topPad, botPad: botPad, laneW: laneW,
-    xOf: function(i){ return laneW * (i + 0.5); } };
+function realApplyPose(persist, silent){
+  const pose = realResolvePose();
+  real.pose = pose;
+  document.body.classList.toggle('pose-landscape', pose === 'landscape');
+  document.body.classList.toggle('pose-portrait', pose === 'portrait');
+  real.cache.key = '';
+  real.bowDraw.across = null;
+  if (realPoseBtn) realPoseBtn.textContent = pose === 'landscape' ? '↔ 가로 자세' : '↕ 세로 자세';
+  if (realBoardHint) realBoardHint.textContent = pose === 'landscape'
+    ? '👈 왼손: 지판을 누르고 미끄러뜨려요 · 오른손: 현 위를 위아래로 활!'
+    : '👈 왼손: 위쪽 지판 · 👉 오른손: 아래 바디 위를 가로로 활!';
+  if (realBowTop) realBowTop.textContent = pose === 'landscape'
+    ? '🏹 오른손: 현을 위아래로 그으면 나무 활이 따라와요 · 오른쪽=브릿지(쨍)'
+    : '🏹 오른손: 현을 가로로 그으면 나무 활이 따라와요 · 아래=브릿지(쨍)';
+  if (persist) saveSettings();
+  return pose;
 }
-function realLanesForX(x, g){
-  const fx = clamp(x / Math.max(1, g.laneW), 0, 3.9999);
-  const lane = Math.floor(fx), within = fx - lane;
-  const out = [{ lane: lane, w: 1 }];
-  if (within < 0.2 && lane > 0) out.push({ lane: lane - 1, w: 0.86 });
-  else if (within > 0.8 && lane < 3) out.push({ lane: lane + 1, w: 0.86 });
-  return out;
+function realSetPose(mode, persist, silent){
+  if (mode === 'landscape' || mode === 'portrait' || mode === 'auto') S.realPose = mode;
+  const before = real.pose;
+  realApplyPose(persist !== false, true);
+  if (persist !== false) saveSettings();
+  if (!silent && real.active && before !== real.pose) showToast(real.pose === 'landscape' ? '↔ 가로 자세 · 왼손 지판 + 오른손 활' : '↕ 세로 자세 · 위 지판 + 아래 가로 활');
+  return real.pose;
+}
+function realTogglePose(){
+  const next = real.pose === 'landscape' ? 'portrait' : 'landscape';
+  realSetPose(next, true, false);
+  real.bowPtrs.clear();
+}
+function realPoseInfo(){ return { pose: real.pose, mode: S.realPose, label: real.pose === 'landscape' ? '↔ 가로' : '↕ 세로' }; }
+
+/* ---- geometry: wrap-space (u, v) ↔ pixel ---- */
+function realPoseModel(){
+  const w = realWrapEl.clientWidth || 1, h = realWrapEl.clientHeight || 1;
+  const across = real.pose === 'landscape' ? h : w, along = real.pose === 'landscape' ? w : h;
+  const s = Math.min(across * 0.10, along * 0.072);
+  if (real.pose === 'landscape'){
+    return { pose: 'landscape', w: w, h: h, s: s,
+      pt: function(u, v){ return { x: u * w, y: h * 0.5 + (v - 1.5) * s }; },
+      read: function(x, y){ return { u: x / w, v: 1.5 + (y - h * 0.5) / s }; } };
+  }
+  return { pose: 'portrait', w: w, h: h, s: s,
+    pt: function(u, v){ return { x: w * 0.5 + (v - 1.5) * s, y: u * h }; },
+    read: function(x, y){ return { u: y / h, v: 1.5 + (x - w * 0.5) / s }; } };
+}
+function realPanels(){
+  const wr = realWrapEl.getBoundingClientRect();
+  const b = realBoardEl.getBoundingClientRect(), bw = realBowEl.getBoundingClientRect();
+  return { w: wr.width, h: wr.height, wrapLeft: wr.left, wrapTop: wr.top,
+    board: { x: b.left - wr.left, y: b.top - wr.top, w: b.width, h: b.height },
+    bow: { x: bw.left - wr.left, y: bw.top - wr.top, w: bw.width, h: bw.height } };
 }
 function realOffsets(){
-  const wrap = realWrapEl.getBoundingClientRect();
+  const wr = realWrapEl.getBoundingClientRect();
   const rb = realBoardEl.getBoundingClientRect();
   const bp = realBowEl.getBoundingClientRect();
-  return { board: { x: rb.left - wrap.left, y: rb.top - wrap.top, w: rb.width, h: rb.height },
-    bow: { x: bp.left - wrap.left, y: bp.top - wrap.top, w: bp.width, h: bp.height } };
+  return { board: { x: rb.left - wr.left, y: rb.top - wr.top, w: rb.width, h: rb.height },
+    bow: { x: bp.left - wr.left, y: bp.top - wr.top, w: bp.width, h: bp.height } };
 }
-
-/* ---- continuous-pitch bowed voice (per string) ---- */
-function createRealVoice(){
-  if (!ensureAudio()) return null;
-  const t0 = ac.currentTime;
-  const out = ac.createGain(); out.gain.value = 0.0001;
-  const srcMix = ac.createGain(); srcMix.gain.value = 1;
-  const oscs = [];
-  function addOsc(type, mul, g, det){
-    const o = ac.createOscillator(); o.type = type; o.frequency.value = 440 * mul; o.detune.value = det || 0;
-    const gg = ac.createGain(); gg.gain.value = g; o.connect(gg); gg.connect(srcMix); o.start(t0);
-    oscs.push({ o: o, mul: mul }); return o;
+function realSemiToU(semi){ return RUV.FB0 + clamp(semi / real.range, 0, 1) * (RUV.FB1 - RUV.FB0); }
+function realUToSemi(u){ return clamp((u - RUV.FB0) / (RUV.FB1 - RUV.FB0), 0, 1) * real.range; }
+function realPosFracOfU(u){ return clamp((u - RUV.BOW0) / (RUV.BOW1 - RUV.BOW0), 0, 1); }
+function realUOfPos(pos){ return RUV.BOW0 + clamp(pos, 0, 1) * (RUV.BOW1 - RUV.BOW0); }
+function realLanesAtV(v){
+  const i = clamp(Math.round(v), 0, 3);
+  const dv = v - i;
+  const out = [{ lane: i, w: 1 }];
+  if (Math.abs(dv) >= 0.30){
+    const nb = dv > 0 ? i + 1 : i - 1;
+    if (nb >= 0 && nb <= 3) out.push({ lane: nb, w: 0.86 });
   }
-  addOsc('sawtooth', 1, 0.34, -5);
-  addOsc('sawtooth', 1, 0.30, 6);
-  addOsc('triangle', 2, 0.15, 0);
-  addOsc('sine', 1, 0.32, 0);
-  addOsc('sawtooth', 3, 0.055, 3);
-  /* bow-hair rosin noise */
-  const nz = ac.createBufferSource(); nz.buffer = noiseBuf; nz.loop = true;
-  const nf = ac.createBiquadFilter(); nf.type = 'bandpass'; nf.frequency.value = 2500; nf.Q.value = 0.8;
-  const ng = ac.createGain(); ng.gain.value = 0.001;
-  nz.connect(nf); nf.connect(ng); ng.connect(srcMix); nz.start(t0);
-  /* lowpass + highpass + violin body formant bank */
-  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.55; lp.frequency.value = 2600;
-  srcMix.connect(lp);
-  const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 85; lp.connect(hp);
-  const formant = ac.createGain(); formant.gain.value = 1;
-  [[280, 3.4, .48], [480, 4.4, .55], [1050, 3.8, .46], [2400, 4.4, .3]].forEach(function(m){
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = m[0]; bp.Q.value = m[1];
-    const gv = ac.createGain(); gv.gain.value = m[2];
-    hp.connect(bp); bp.connect(gv); gv.connect(formant);
-  });
-  const dryPath = ac.createGain(); dryPath.gain.value = 0.5; hp.connect(dryPath); dryPath.connect(formant);
-  formant.connect(out); out.connect(bus);
-  /* real-time vibrato LFO (depth + rate) */
-  const lfo = ac.createOscillator(); lfo.frequency.value = 5.7;
-  const lfoGain = ac.createGain(); lfoGain.gain.value = 0;
-  lfo.connect(lfoGain); oscs.forEach(function(x){ lfoGain.connect(x.o.detune); }); lfo.start(t0);
-  let stopped = false;
-  const voice = {
-    id: ++voiceSeq, midi: 69, timbre: 'real', bowed: true, kind: 'real',
-    _bright: 0.5, _baseCut: 2000,
-    setFrequency: function(f, glide){
-      const now = ac.currentTime;
-      voice.midi = 69 + 12 * Math.log2(f / 440);
-      const tc = glide == null ? 0.02 : glide;
-      oscs.forEach(function(x){ try{ x.o.frequency.setTargetAtTime(f * x.mul, now, tc); }catch(e){} });
-      const cut = clamp(f * 6.5, 900, 6200);
-      voice._baseCut = cut;
-      try{ lp.frequency.setTargetAtTime(cut * (0.55 + voice._bright * 0.95), now, 0.05); }catch(e){}
-    },
-    setBow: function(level, brightness, bowNoise){
-      if (stopped) return;
-      const now = ac.currentTime;
-      voice._bright = brightness == null ? 0.5 : clamp(brightness, 0, 1);
-      const lv = Math.max(0, level || 0);
-      try{ out.gain.setTargetAtTime(Math.max(0.0001, lv * 0.78), now, 0.035); }catch(e){}
-      try{ lp.frequency.setTargetAtTime(voice._baseCut * (0.5 + voice._bright * 1.15), now, 0.05); }catch(e){}
-      try{ ng.gain.setTargetAtTime(0.05 * Math.max(0, bowNoise == null ? lv : bowNoise), now, 0.05); }catch(e){}
-    },
-    attack: function(power){
-      if (stopped) return;
-      const now = ac.currentTime, p = clamp(power == null ? 1 : power, 0.2, 1.6);
-      try{ ng.gain.cancelScheduledValues(now); ng.gain.setTargetAtTime(0.11 * p, now, 0.012); }catch(e){}
-      try{ lp.frequency.cancelScheduledValues(now); lp.frequency.setTargetAtTime(voice._baseCut * 2.1, now, 0.015); }catch(e){}
-    },
-    setVibrato: function(cents, rate){
-      if (stopped) return;
-      try{ lfoGain.gain.setTargetAtTime(clamp(cents || 0, 0, 140), ac.currentTime, 0.04); }catch(e){}
-      if (rate){ try{ lfo.frequency.setTargetAtTime(clamp(rate, 3.2, 9.5), ac.currentTime, 0.08); }catch(e){} }
-    },
-    gainValue: function(){ return out.gain.value; },
-    release: function(){
-      if (stopped) return; stopped = true;
-      const now = ac.currentTime;
-      try{ out.gain.cancelScheduledValues(now); out.gain.setTargetAtTime(0.0001, now, 0.05); }catch(e){}
-      try{ lfo.stop(now + 0.42); }catch(e){}
-      oscs.forEach(function(x){ try{ x.o.stop(now + 0.42); }catch(e){} });
-      try{ nz.stop(now + 0.42); }catch(e){}
-      setTimeout(function(){ try{ out.disconnect(); }catch(e){} if (voice.onended) voice.onended(); }, 520);
-    }
-  };
-  return voice;
+  return out;
 }
 
 /* ---- left hand (fingerboard) ---- */
@@ -3131,32 +3282,36 @@ function realRegisterGuide(str, semi){
   if (played !== t.midi) return false;
   return registerGuidePress(str, Math.round(semi));
 }
-function realFingerDown(pointerId, x, y){
+function realFingerDown(pointerId, wx, wy){
   if (!real.active) return null;
   ensureAudio(); preloadVoices();
-  const g = realBoardGeom();
-  const str = realStringAtY(y, g);
-  const semiF = clamp(realXToSemi(x, g), 0, real.range);
+  const G = realPoseModel(); const r = G.read(wx, wy);
+  const str = clamp(Math.round(r.v), 0, 3);
+  const semiF = clamp(realUToSemi(r.u), 0, real.range);
   const now = performance.now();
-  const f = { id: pointerId, string: str, x: x, y: y, semiF: semiF, startX: x, startY: y, t0: now, lastT: now,
+  const f = { id: pointerId, string: str, x: wx, y: wy, semiF: semiF, startX: wx, startY: wy, t0: now, lastT: now,
     moved: 0, dirSign: 0, revT: [], hist: [], vib: false, vibCents: 0, vibRate: 5.7 };
   real.fingers.set(pointerId, f);
   if (!real.hintOff){ real.hintOff = true; if (realBoardHint) realBoardHint.classList.add('off'); }
   realUpdateString(str, true);
   return f;
 }
-function realFingerMove(f, x, y){
+function realFingerMove(f, wx, wy){
   if (!f) return;
-  const g = realBoardGeom();
+  const G = realPoseModel();
   const now = performance.now();
-  const dx = x - f.x, dy = y - f.y;
-  f.x = x; f.y = y; f.lastT = now;
-  f.moved += Math.hypot(dx, dy);
-  f.semiF = clamp(realXToSemi(x, g), 0, real.range);
-  f.hist.push({ x: x, t: now });
+  const r = G.read(wx, wy);
+  const along = (G.pose === 'landscape') ? wx : wy;     /* 지판 길이 방향 */
+  const prevAlong = (G.pose === 'landscape') ? f.x : f.y;
+  const dAlong = along - prevAlong;
+  const dAcross = (G.pose === 'landscape') ? (wy - f.y) : (wx - f.x);
+  f.x = wx; f.y = wy; f.lastT = now;
+  f.moved += Math.hypot(dAlong, dAcross);
+  f.semiF = clamp(realUToSemi(r.u), 0, real.range);
+  f.hist.push({ x: along, t: now });
   while (f.hist.length && now - f.hist[0].t > 440) f.hist.shift();
-  if (Math.abs(dx) > 0.5){
-    const s = dx > 0 ? 1 : -1;
+  if (Math.abs(dAlong) > 0.5){
+    const s = dAlong > 0 ? 1 : -1;
     if (f.dirSign && s !== f.dirSign) f.revT.push(now);
     f.dirSign = s;
   }
@@ -3165,7 +3320,7 @@ function realFingerMove(f, x, y){
   if (revs >= 3){
     let mn = 1e9, mx = -1e9;
     f.hist.forEach(function(h){ if (h.x < mn) mn = h.x; if (h.x > mx) mx = h.x; });
-    const pxPerSemi = (g.x1 - g.x0) / real.range;
+    const pxPerSemi = ((G.pose === 'landscape' ? G.w : G.h) * (RUV.FB1 - RUV.FB0)) / real.range;
     const spanSemi = (mx - mn) / Math.max(1, pxPerSemi);
     const dur = Math.max(0.06, (f.revT[f.revT.length - 1] - f.revT[0]) / 1000);
     f.vib = true;
@@ -3206,15 +3361,20 @@ function realPizz(str, semiF){
   return v;
 }
 
-/* ---- right hand (bow pad) ---- */
-function realBowDown(pointerId, x, y){
+/* ---- right hand (wooden bow over the strings) ---- */
+function realBowDown(pointerId, wx, wy){
   if (!real.active) return null;
   ensureAudio(); preloadVoices();
-  const g = realBowGeom();
+  const G = realPoseModel(); const r = G.read(wx, wy);
   const now = performance.now();
-  const ptr = { id: pointerId, x: x, y: y, lastX: x, lastY: y, lastT: now, level: 0, dirSign: 0, dir: 0,
-    lanes: realLanesForX(x, g), t0: now, moved: 0, demo: false };
+  const ptr = { id: pointerId, wx: wx, wy: wy, lastWx: wx, lastWy: wy, lastT: now, level: 0, dirSign: 0, dir: 0,
+    lanes: realLanesAtV(r.v), posFrac: realPosFracOfU(r.u), t0: now, moved: 0, speed: 0,
+    strokePx: (G.pose === 'landscape' ? wy : wx), demo: false };
   real.bowPtrs.set(pointerId, ptr);
+  real.bowActiveT = now;
+  real.bowDraw.posFrac = ptr.posFrac;
+  real.bowDraw.across = ptr.strokePx;
+  real.bowDraw.active = true;
   return ptr;
 }
 function realBowFlip(ptr, dir){
@@ -3224,25 +3384,33 @@ function realBowFlip(ptr, dir){
       const st = real.voiceState[ln.lane];
       if (st.voice){ try{ st.voice.attack(0.75 + ptr.level * 0.4); }catch(e){} }
     });
-    const o = realOffsets();
-    spawnRealTrail(o.bow.x + ptr.x, o.bow.y + ptr.y, dir, ptr.level + 0.3);
+    const G = realPoseModel();
+    ptr.lanes.forEach(function(ln){
+      const p = G.pt(realUOfPos(ptr.posFrac), ln.lane);
+      spawnRealTrail(p.x, p.y, dir, ptr.level + 0.3);
+      spawnRosinReal(p.x, p.y, dir, ptr.level + 0.3);
+    });
   }
 }
-function realBowMove(ptr, x, y){
+function realBowMove(ptr, wx, wy){
   if (!ptr) return;
+  const G = realPoseModel();
   const now = performance.now();
   const dt = Math.max(0.008, Math.min(0.14, (now - ptr.lastT) / 1000));
-  const dx = x - ptr.lastX, dy = y - ptr.lastY;
-  ptr.lastX = x; ptr.lastY = y; ptr.lastT = now;
-  ptr.x = x; ptr.y = y;
+  const dx = wx - ptr.lastWx, dy = wy - ptr.lastWy;
+  ptr.lastWx = wx; ptr.lastWy = wy; ptr.lastT = now;
+  ptr.wx = wx; ptr.wy = wy;
   const dist = Math.hypot(dx, dy);
   ptr.moved += dist;
-  const speed = dist / dt;
-  const vEff = clamp(speed / 620 * (S.bowSens / 10), 0, 1.5);
-  if (dist > 0.4){
-    let dir;
-    if (Math.abs(dy) >= Math.abs(dx) * 0.8) dir = dy >= 0 ? 1 : -1;
-    else dir = dx >= 0 ? 1 : -1;
+  let dStroke;
+  if (G.pose === 'landscape') dStroke = Math.abs(dy) >= Math.abs(dx) * 0.35 ? dy : dx;
+  else dStroke = Math.abs(dx) >= Math.abs(dy) * 0.35 ? dx : dy;
+  const speed = Math.abs(dStroke) / dt;
+  ptr.speed = speed;
+  const vRef = clamp(G.s * 5.2, 250, 620);
+  const vEff = clamp(speed / vRef * (S.bowSens / 10), 0, 1.5);
+  if (Math.abs(dStroke) > 0.35){
+    const dir = dStroke > 0 ? 1 : -1;
     if (ptr.dirSign && dir !== ptr.dirSign) realBowFlip(ptr, dir);
     ptr.dirSign = dir; ptr.dir = dir;
   }
@@ -3250,11 +3418,21 @@ function realBowMove(ptr, x, y){
     ptr.level = clamp(ptr.level * 0.42 + vEff * 0.86, 0, 1.2);
     real.dir = ptr.dirSign || 1;
   }
-  const g = realBowGeom();
-  ptr.lanes = realLanesForX(x, g);
+  const r = G.read(wx, wy);
+  ptr.posFrac = realPosFracOfU(r.u);
+  ptr.strokePx = (G.pose === 'landscape') ? wy : wx;
+  real.bowActiveT = now;
   if (ptr.level > 0.1 && Math.random() < 0.75){
-    const o = realOffsets();
-    spawnRealTrail(o.bow.x + x, o.bow.y + y, ptr.dir || 1, ptr.level);
+    ptr.lanes.forEach(function(ln){
+      const p = G.pt(realUOfPos(ptr.posFrac), ln.lane);
+      spawnRealTrail(p.x, p.y, ptr.dir || 1, ptr.level);
+    });
+  }
+  if (ptr.level > 0.15 && Math.random() < 0.5){
+    ptr.lanes.forEach(function(ln){
+      const p = G.pt(realUOfPos(ptr.posFrac), ln.lane);
+      spawnRosinReal(p.x, p.y, ptr.dir || 1, ptr.level);
+    });
   }
 }
 function realBowUp(ptr){
@@ -3271,23 +3449,21 @@ function realNoteStarted(i){
   spawnRealBurst(i, semi, 8);
 }
 
-/* ---- particles (magic trail) ---- */
+/* ---- particles (magic trail + rosin dust) ---- */
 const REAL_GLYPHS = ['✦', '★', '♥', '✧', '✨', '💖', '🌟', '🎵'];
 const REAL_PASTEL = ['#ff8fb3', '#ffc46b', '#ffe27a', '#8fe3a8', '#8fd0ff', '#c0a8ff', '#ffb0d8', '#ffe6c4'];
 function spawnRealBurst(str, semi, count){
   if (!real.active) return;
-  const g = realBoardGeom(); const o = realOffsets();
-  if (!g.w || !g.h) return;
-  const x = o.board.x + realSemiToX(semi, g), y = o.board.y + g.yOf(str);
+  const G = realPoseModel(); const p0 = G.pt(realSemiToU(semi), str);
   for (let k = 0; k < (count || 6); k++){
     const ang = -Math.PI / 2 + (Math.random() - 0.5) * 2.2;
     const sp = 55 + Math.random() * 130;
-    real.particles.push({ kind:'glyph', x: x + (Math.random() - 0.5) * 14, y: y + (Math.random() - 0.5) * 6,
+    real.particles.push({ kind:'glyph', x: p0.x + (Math.random() - 0.5) * 14, y: p0.y + (Math.random() - 0.5) * 6,
       vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 30, g: 220, life: 0, max: 0.65 + Math.random() * 0.5,
       size: 10 + Math.random() * 9, rot: (Math.random() - 0.5), vr: (Math.random() - 0.5) * 3,
       glyph: REAL_GLYPHS[Math.floor(Math.random() * REAL_GLYPHS.length)], color: REAL_PASTEL[Math.floor(Math.random() * REAL_PASTEL.length)] });
   }
-  if (real.particles.length > 170) real.particles.splice(0, real.particles.length - 170);
+  if (real.particles.length > 190) real.particles.splice(0, real.particles.length - 190);
 }
 function spawnRealTrail(x, y, dir, level){
   const n = level > 0.6 ? 2 : 1;
@@ -3298,18 +3474,31 @@ function spawnRealTrail(x, y, dir, level){
       size: 9 + Math.random() * 8, rot: (Math.random() - 0.5) * 0.8, vr: (Math.random() - 0.5) * 2.2,
       glyph: REAL_GLYPHS[Math.floor(Math.random() * REAL_GLYPHS.length)], color: REAL_PASTEL[Math.floor(Math.random() * REAL_PASTEL.length)] });
   }
-  if (real.particles.length > 170) real.particles.splice(0, real.particles.length - 170);
+  if (real.particles.length > 190) real.particles.splice(0, real.particles.length - 190);
+}
+function spawnRosinReal(x, y, dir, level){
+  const n = level > 0.6 ? 2 : 1;
+  for (let k = 0; k < n; k++){
+    real.particles.push({ kind:'rosin', x: x + (Math.random() - 0.5) * 16, y: y + (Math.random() - 0.5) * 18,
+      vx: (Math.random() - 0.5) * 70 - dir * 8, vy: -20 - Math.random() * 60, g: 60,
+      life: 0, max: 0.45 + Math.random() * 0.45, size: 1.2 + Math.random() * 2.2,
+      color: Math.random() < 0.5 ? '#fffbe9' : '#ffe8b0' });
+  }
+  if (real.particles.length > 190) real.particles.splice(0, real.particles.length - 190);
 }
 function updateRealParticles(dt){
   for (let i = real.particles.length - 1; i >= 0; i--){
     const p = real.particles[i];
     p.life += dt;
     if (p.life >= p.max){ real.particles.splice(i, 1); continue; }
-    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    p.vy += p.g * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+    if (p.kind === 'glyph') p.rot += p.vr * dt;
   }
 }
 
-/* ---- canvas drawing ---- */
+/* =====================================================================
+   CANVAS DRAWING · REAL VIOLIN ART
+   ===================================================================== */
 function fitRealCanvas(cv, ctx, w, h){
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   const pw = Math.max(1, Math.round(w * dpr)), ph = Math.max(1, Math.round(h * dpr));
@@ -3322,233 +3511,761 @@ function rrPath(ctx, x, y, w, h, r){
   ctx.moveTo(x + rr, y); ctx.arcTo(x + w, y, x + w, y + h, rr); ctx.arcTo(x + w, y + h, x, y + h, rr);
   ctx.arcTo(x, y + h, x, y, rr); ctx.arcTo(x, y, x + w, y, rr); ctx.closePath();
 }
-function drawRealBoard(now){
-  const w = realBoardEl.clientWidth, h = realBoardEl.clientHeight;
-  if (!w || !h) return;
-  fitRealCanvas(realBoardCanvas, realBoardCtx, w, h);
-  const ctx = realBoardCtx;
-  ctx.clearRect(0, 0, w, h);
-  const g = realBoardGeom();
-  const cg = ctx.createLinearGradient(0, 0, w, h);
-  cg.addColorStop(0, '#3d343b'); cg.addColorStop(0.55, '#241e25'); cg.addColorStop(1, '#120f14');
-  ctx.fillStyle = cg; ctx.fillRect(0, 0, w, h);
-  /* maple edge strips */
-  ctx.fillStyle = 'rgba(214,160,92,.32)';
-  ctx.fillRect(0, Math.max(0, g.topPad - 4), w, 2);
-  ctx.fillRect(0, Math.min(h - 2, g.topPad + g.rowH * 4 + 2), w, 2);
-  /* tapes + semitone boundary guides */
-  const tapeW = clamp(g.rowH * 0.26, 12, 26);
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  for (let s = 1; s <= real.range; s++){
-    const rawX = realSemiToX(s, g);
-    const x = Math.min(rawX, g.x1 - tapeW * 0.5);
-    const tape = TAPE_OF_SEMI[s];
-    if (tape){
-      ctx.fillStyle = hexA(TAPE_COLORS[tape], 0.30);
-      rrPath(ctx, x - tapeW / 2, g.topPad + 2, tapeW, g.rowH * 4 - 4, 8); ctx.fill();
-      ctx.strokeStyle = hexA(TAPE_COLORS[tape], 0.85); ctx.lineWidth = 1.5; ctx.stroke();
-      ctx.fillStyle = TAPE_COLORS[tape];
-      ctx.font = '800 ' + Math.max(9, Math.min(11, g.rowH * 0.19)) + 'px ' + SANS_FONT;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(tape + '번', x, h - 8);
-    } else {
-      ctx.strokeStyle = 'rgba(255,235,210,.18)'; ctx.lineWidth = 1; ctx.setLineDash([4, 5]);
-      ctx.beginPath(); ctx.moveTo(x, g.topPad + 4); ctx.lineTo(x, g.topPad + g.rowH * 4 - 4); ctx.stroke(); ctx.setLineDash([]);
-    }
+function realStar4(ctx, x, y, r){
+  ctx.beginPath();
+  for (let i = 0; i < 8; i++){
+    const a = i * Math.PI / 4, rad = i % 2 === 0 ? r : r * 0.34;
+    const px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
   }
-  /* nut */
-  const nutX = Math.max(10, g.x0 - 10);
-  ctx.fillStyle = '#d9b37a'; rrPath(ctx, nutX, g.topPad + 2, 5, g.rowH * 4 - 4, 2.5); ctx.fill();
-  const t = guideTarget();
-  for (let i = 0; i < 4; i++){
-    const y = g.yOf(i);
-    const lv = real.laneLevel[i];
-    const active = lv > 0.075;
-    /* lane band */
-    ctx.fillStyle = hexA(TUNING[i].color, active ? 0.16 + Math.min(0.14, lv * 0.12) : 0.055);
-    rrPath(ctx, 4, y - g.rowH / 2 + 2, w - 8, g.rowH - 4, 12); ctx.fill();
-    if (t && t.pos.string === i){
-      const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
-      ctx.fillStyle = 'rgba(255,214,110,' + (0.08 + pulse * 0.08).toFixed(2) + ')';
-      rrPath(ctx, 4, y - g.rowH / 2 + 2, w - 8, g.rowH - 4, 12); ctx.fill();
+  ctx.closePath();
+}
+function realLine(ctx, pts){
+  ctx.beginPath();
+  for (let i = 0; i < pts.length; i++){ const p = pts[i]; if (i === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }
+}
+function realAlong(G){ return G.pose === 'landscape' ? G.w : G.h; }
+function realAcross(G){ return G.pose === 'landscape' ? G.h : G.w; }
+/* body half-width in v units (violin body length:width = 1.78 : 1) */
+function realBodyHalfV(G){ return (0.1169 * realAlong(G)) / G.s; }
+/* Catmull-Rom interpolation of the body profile (fraction 0..1 of half width) */
+function realHwFrac(u){
+  const T = REAL_BODY_TABLE;
+  if (u <= T[0][0] || u >= T[T.length - 1][0]) return 0;
+  let i = 0;
+  while (i < T.length - 2 && u > T[i + 1][0]) i++;
+  const p0 = T[Math.max(0, i - 1)], p1 = T[i], p2 = T[i + 1], p3 = T[Math.min(T.length - 1, i + 2)];
+  const t = (u - p1[0]) / (p2[0] - p1[0]);
+  const t2 = t * t, t3 = t2 * t;
+  const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+  return Math.max(0, y);
+}
+function realHw(u){ return realHwFrac(u) * realBodyHalfV({ s: real.sScale || 1, w: real.wScale || 1, h: real.hScale || 1, pose: real.pose }); }
+/* 바이올린 바디 외곽: 스테이지 악기(SVG)의 베지어 곡선을 (u,v) 공간으로 매핑 */
+const REAL_BODY_SEGS = [
+  ['M', 506, 194], ['C', 506, 150, 542, 112, 615, 106], ['C', 664, 103, 702, 112, 728, 130], ['C', 742, 140, 758, 148, 778, 148],
+  ['C', 800, 148, 818, 140, 842, 128], ['C', 862, 110, 898, 80, 942, 76], ['C', 1006, 72, 1064, 108, 1102, 154],
+  ['C', 1130, 188, 1150, 224, 1152, 260], ['C', 1150, 296, 1130, 332, 1102, 366], ['C', 1064, 412, 1006, 448, 942, 444],
+  ['C', 898, 440, 862, 410, 842, 392], ['C', 818, 380, 800, 372, 778, 372], ['C', 758, 372, 742, 380, 728, 390],
+  ['C', 702, 408, 664, 417, 615, 414], ['C', 542, 408, 506, 370, 506, 326], ['Z']
+];
+function realSvgPt(G, x, y, inset){
+  const hv = realBodyHalfV(G);
+  if (inset){
+    const dx = x - 830, dy = y - 260, len = Math.hypot(dx, dy) || 1;
+    x -= dx / len * inset; y -= dy / len * inset;
+  }
+  const u = 0.580 + (x - 506) / (1152 - 506) * 0.416;
+  const v = 1.5 + (y - 260) / 186 * hv;
+  return G.pt(u, v);
+}
+function realBodyPath(G, inset){
+  const p = new Path2D();
+  REAL_BODY_SEGS.forEach(function(seg){
+    if (seg[0] === 'M'){ const q = realSvgPt(G, seg[1], seg[2], inset); p.moveTo(q.x, q.y); }
+    else if (seg[0] === 'C'){ const a = realSvgPt(G, seg[1], seg[2], inset), b = realSvgPt(G, seg[3], seg[4], inset), c = realSvgPt(G, seg[5], seg[6], inset); p.bezierCurveTo(a.x, a.y, b.x, b.y, c.x, c.y); }
+    else p.closePath();
+  });
+  return p;
+}
+function realBodyPts(G, shrinkV, uFrom, uTo){
+  const pts = [];
+  const step = 0.0018;
+  const a = uFrom == null ? 0.580 : uFrom, b = uTo == null ? 0.996 : uTo;
+  const hv = realBodyHalfV(G);
+  for (let u = a; u <= b + 0.0005; u += step){
+    const hw = Math.max(0, realHwFrac(u) * hv - (shrinkV || 0));
+    pts.push(G.pt(u, 1.5 + hw));
+  }
+  for (let u = b; u >= a - 0.0005; u -= step){
+    const hw = Math.max(0, realHwFrac(u) * hv - (shrinkV || 0));
+    pts.push(G.pt(u, 1.5 - hw));
+  }
+  return pts;
+}
+function realBandPts(G, u0, u1, hw0, hw1, steps){
+  const a = [], b = [];
+  for (let k = 0; k <= steps; k++){
+    const t = k / steps, u = u0 + (u1 - u0) * t, hw = hw0 + (hw1 - hw0) * t;
+    a.push(G.pt(u, 1.5 - hw)); b.push(G.pt(u, 1.5 + hw));
+  }
+  return a.concat(b.reverse());
+}
+
+/* ---- static cache: background + wooden violin (no strings/tapes/bow) ---- */
+function realBuildCache(G, P, dpr){
+  const cv = document.createElement('canvas');
+  cv.width = Math.max(1, Math.round(P.w * dpr)); cv.height = Math.max(1, Math.round(P.h * dpr));
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawRealBackground(ctx, G, P);
+  drawRealViolinStatic(ctx, G, P);
+  real.cache.cv = cv; real.cache.dpr = dpr; real.cache.w = P.w; real.cache.h = P.h;
+}
+
+function drawRealBackground(ctx, G, P){
+  const w = P.w, h = P.h;
+  const pal = REAL_THEME_BG[S.theme] || REAL_THEME_BG.pink;
+  const dark = S.theme === 'darkwood';
+  const g = ctx.createLinearGradient(0, 52, w, h);
+  g.addColorStop(0, pal[0]); g.addColorStop(0.55, pal[1]); g.addColorStop(1, pal[2]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+  const c = G.pt(0.78, 1.5);
+  const rg = ctx.createRadialGradient(c.x, c.y, 10, c.x, c.y, Math.max(w, h) * 0.48);
+  rg.addColorStop(0, dark ? 'rgba(255,210,150,.22)' : 'rgba(255,255,255,.78)');
+  rg.addColorStop(0.5, dark ? 'rgba(255,190,130,.07)' : 'rgba(255,236,244,.28)');
+  rg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, w, h);
+  const rnd = mulberry32(77);
+  for (let k = 0; k < 18; k++){
+    const x = rnd() * w, y = rnd() * h, r = 8 + rnd() * Math.max(18, Math.min(w, h) * 0.055);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = dark
+      ? ['rgba(255,170,120,.07)', 'rgba(255,210,150,.07)', 'rgba(200,170,255,.06)', 'rgba(150,220,200,.06)'][k % 4]
+      : ['rgba(255,170,205,.17)', 'rgba(255,214,150,.18)', 'rgba(190,170,255,.14)', 'rgba(150,230,215,.15)'][k % 4];
+    ctx.fill();
+  }
+  for (let k = 0; k < 30; k++){
+    const x = rnd() * w, y = rnd() * h, r = 1.3 + rnd() * 2.6;
+    ctx.fillStyle = dark ? 'rgba(255,235,205,' + (0.25 + rnd() * 0.35).toFixed(2) + ')' : 'rgba(255,255,255,' + (0.45 + rnd() * 0.45).toFixed(2) + ')';
+    realStar4(ctx, x, y, r); ctx.fill();
+  }
+  /* soft shadow under the instrument */
+  const sc = G.pt(0.80, 1.5);
+  const hvPx = realBodyHalfV(G) * G.s;
+  ctx.save();
+  ctx.filter = 'blur(12px)';
+  ctx.globalAlpha = dark ? 0.38 : 0.16;
+  ctx.fillStyle = dark ? '#000' : '#8a4058';
+  ctx.beginPath();
+  if (G.pose === 'landscape') ctx.ellipse(sc.x, sc.y + hvPx * 0.16, w * 0.235, hvPx * 0.96, 0, 0, Math.PI * 2);
+  else ctx.ellipse(sc.x + hvPx * 0.16, sc.y, hvPx * 0.96, h * 0.235, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawRealViolinStatic(ctx, G, P){
+  const s = G.s, dark = S.theme === 'darkwood';
+  const hv = realBodyHalfV(G);
+  const along = realAlong(G);
+  ctx.lineJoin = 'round';
+
+  /* ---------- neck (maple) ---------- */
+  (function(){
+    const pts = realBandPts(G, 0.10, 0.60, 0.80, 1.95, 14);
+    const a = G.pt(0.35, 1.5 - 1.9), b = G.pt(0.35, 1.5 + 1.9);
+    const ng = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    ng.addColorStop(0, '#c48d4c'); ng.addColorStop(0.28, '#f3cd90'); ng.addColorStop(0.55, '#e0ad68'); ng.addColorStop(1, '#a56d31');
+    ctx.fillStyle = ng; realLine(ctx, pts); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#7a4418'; ctx.lineWidth = Math.max(1.5, s * 0.02); ctx.stroke();
+    ctx.save(); ctx.strokeStyle = 'rgba(122,68,24,.22)'; ctx.lineWidth = Math.max(1, s * 0.012);
+    for (let k = -2; k <= 2; k++){
+      const p0 = G.pt(0.21, 1.5 + k * 0.50), p1 = G.pt(0.595, 1.5 + k * 0.72);
+      ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
     }
-    /* string */
-    const thick = [5.6, 4.6, 3.8, 3.0][i];
-    if (active){
-      ctx.save(); ctx.globalAlpha = Math.min(0.85, 0.35 + lv * 0.45); ctx.shadowColor = TUNING[i].color; ctx.shadowBlur = 16;
-      ctx.strokeStyle = hexA(TUNING[i].color, 0.8); ctx.lineWidth = thick + 2.4; ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(nutX + 2, y); ctx.lineTo(w - 3, y); ctx.stroke(); ctx.restore();
+    ctx.restore();
+  })();
+
+  /* ---------- pegbox + pegs ---------- */
+  (function(){
+    for (let k = 0; k < 4; k++){
+      const side = k % 2 === 0 ? -1 : 1;
+      const u = k < 2 ? 0.116 : 0.158;
+      const vBox = 1.5 + side * 0.90, vKnob = 1.5 + side * 2.05;
+      const a = G.pt(u, vBox), b = G.pt(u, vKnob);
+      const shaftW = Math.max(3.5, s * 0.075);
+      ctx.strokeStyle = '#3a2a20'; ctx.lineWidth = shaftW; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      const kn = G.pt(u, vKnob + side * 0.16);
+      ctx.save(); ctx.translate(kn.x, kn.y);
+      ctx.fillStyle = '#2a2832'; ctx.strokeStyle = '#0c0b10'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(0, 0, s * 0.28, s * 0.20, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = 'rgba(185,180,210,.5)';
+      ctx.beginPath(); ctx.ellipse(-s * 0.06, -s * 0.06, s * 0.11, s * 0.06, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
-    const sg = ctx.createLinearGradient(g.x0, y, w - 4, y);
-    sg.addColorStop(0, '#f6f1e4'); sg.addColorStop(0.5, '#d8d1c2'); sg.addColorStop(1, '#f1eadb');
-    ctx.strokeStyle = sg; ctx.lineWidth = thick; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(nutX + 2, y); ctx.lineTo(w - 3, y); ctx.stroke();
-    if (active){
-      /* vibration wave */
-      const amp = 2 + Math.min(1.2, lv) * 5.5;
+    const pts = realBandPts(G, 0.078, 0.212, 0.88, 1.18, 10);
+    const a = G.pt(0.14, 1.5 - 1.1), b = G.pt(0.14, 1.5 + 1.1);
+    const bg = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    bg.addColorStop(0, '#b47c38'); bg.addColorStop(0.3, '#edc487'); bg.addColorStop(0.62, '#d6a05a'); bg.addColorStop(1, '#96602a');
+    ctx.fillStyle = bg; realLine(ctx, pts); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#6a3b16'; ctx.lineWidth = Math.max(1.6, s * 0.022); ctx.stroke();
+    ctx.strokeStyle = 'rgba(70,32,10,.35)'; ctx.lineWidth = Math.max(2, s * 0.045);
+    const h0 = G.pt(0.10, 1.5), h1 = G.pt(0.196, 1.5);
+    ctx.beginPath(); ctx.moveTo(h0.x, h0.y); ctx.lineTo(h1.x, h1.y); ctx.stroke();
+  })();
+
+  /* ---------- scroll volute ---------- */
+  (function(){
+    const c = G.pt(0.072, 1.5);
+    const rPx = Math.min(0.046 * along, s * 1.05);
+    const sg = ctx.createRadialGradient(c.x - rPx * 0.3, c.y - rPx * 0.35, rPx * 0.1, c.x, c.y, rPx * 1.05);
+    sg.addColorStop(0, '#f6cf90'); sg.addColorStop(0.55, '#d0904a'); sg.addColorStop(1, '#8a4a1c');
+    ctx.beginPath(); ctx.arc(c.x, c.y, rPx, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
+    ctx.strokeStyle = '#6a3b16'; ctx.lineWidth = Math.max(1.6, s * 0.024); ctx.stroke();
+    ctx.beginPath();
+    for (let k = 0; k <= 64; k++){
+      const th = k / 64 * Math.PI * 3.7;
+      const rr = rPx * (0.9 - th / (Math.PI * 4.1));
+      const x = c.x + Math.cos(th - 0.6) * rr, y = c.y + Math.sin(th - 0.6) * rr;
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = '#6a3b16'; ctx.lineWidth = Math.max(2, s * 0.075); ctx.lineCap = 'round'; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,226,180,.55)'; ctx.lineWidth = Math.max(1, s * 0.025);
+    ctx.beginPath();
+    for (let k = 0; k <= 48; k++){
+      const th = k / 48 * Math.PI * 3.1;
+      const rr = rPx * (0.86 - th / (Math.PI * 4.1));
+      const x = c.x + Math.cos(th - 0.55) * rr, y = c.y + Math.sin(th - 0.55) * rr - s * 0.018;
+      if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  })();
+
+  /* ---------- body (flamed maple + varnish, SVG bezier outline) ---------- */
+  const bodyPath = realBodyPath(G, 0);
+  (function(){
+    const c = G.pt(0.82, 1.5);
+    const r0 = Math.max(along * 0.30, hv * s * 1.05);
+    const vg = ctx.createRadialGradient(c.x, c.y, Math.max(8, s * 0.25), c.x, c.y, r0);
+    vg.addColorStop(0, '#f9c97e'); vg.addColorStop(0.22, '#eda758'); vg.addColorStop(0.52, '#cd7d33'); vg.addColorStop(0.8, '#a5581f'); vg.addColorStop(1, '#743510');
+    ctx.fillStyle = vg; ctx.fill(bodyPath);
+    ctx.strokeStyle = '#5a2a0e'; ctx.lineWidth = Math.max(2, s * 0.045); ctx.stroke(bodyPath);
+    ctx.save(); ctx.clip(bodyPath);
+    /* inner edge darkening */
+    ctx.strokeStyle = 'rgba(58,24,6,.30)'; ctx.lineWidth = s * 0.42; ctx.stroke(bodyPath);
+    /* tiger-flame stripes across the plate */
+    for (let k = 0, u = 0.590; u < 0.992; u += 0.0072, k++){
+      const hw = realHwFrac(u) * hv + 0.25;
       ctx.beginPath();
-      for (let x = g.x0; x <= w - 4; x += 5){
-        const u = (x - g.x0) / Math.max(1, w - 4 - g.x0);
-        const yy = y + Math.sin(u * 28 + now * 0.05) * Math.sin(Math.PI * u) * amp;
-        if (x === g.x0) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+      for (let j = 0; j <= 16; j++){
+        const v = 1.5 - hw + (2 * hw) * j / 16;
+        const uu = u + 0.0018 * Math.sin(v * 2.4 + u * 420);
+        const p = G.pt(uu, v);
+        if (j === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
       }
-      ctx.strokeStyle = hexA(TUNING[i].color, 0.9); ctx.lineWidth = 2; ctx.stroke();
+      ctx.strokeStyle = k % 2 === 0 ? 'rgba(255,232,190,.13)' : 'rgba(104,52,18,.13)';
+      ctx.lineWidth = Math.max(2, s * 0.05); ctx.stroke();
     }
-    /* open string labels */
-    ctx.textAlign = 'left';
-    ctx.fillStyle = hexA(TUNING[i].color, 0.95);
-    ctx.font = '800 ' + Math.max(10, Math.min(14, g.rowH * 0.24)) + 'px ' + SANS_FONT;
-    ctx.fillText(TUNING[i].id, 6, y - g.rowH * 0.2);
-    ctx.font = '700 ' + Math.max(8, Math.min(10.5, g.rowH * 0.18)) + 'px ' + SANS_FONT;
-    ctx.fillStyle = 'rgba(255,236,214,.82)';
-    ctx.fillText(noteNameD(TUNING[i].open), 6, y + g.rowH * 0.24);
+    const s0 = G.pt(0.584, 1.5), s1 = G.pt(0.994, 1.5);
+    ctx.strokeStyle = 'rgba(70,32,10,.22)'; ctx.lineWidth = Math.max(1, s * 0.016);
+    ctx.beginPath(); ctx.moveTo(s0.x, s0.y); ctx.lineTo(s1.x, s1.y); ctx.stroke();
+    function glowSpot(u, v, r, a){
+      const p = G.pt(u, v);
+      const gg = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, r);
+      gg.addColorStop(0, 'rgba(255,246,224,' + a + ')'); gg.addColorStop(1, 'rgba(255,246,224,0)');
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
+    }
+    glowSpot(0.64, 0.60, s * 1.5, 0.30); glowSpot(0.90, 2.25, s * 1.7, 0.26); glowSpot(0.88, 0.75, s * 1.1, 0.16);
+    ctx.strokeStyle = 'rgba(70,30,8,.22)'; ctx.lineWidth = s * 0.24; ctx.stroke(bodyPath);
+    /* purfling (double inlay line) */
+    const p1 = realBodyPath(G, 7), p2 = realBodyPath(G, 10.5);
+    ctx.strokeStyle = 'rgba(47,20,8,.82)'; ctx.lineWidth = Math.max(1.3, s * 0.028); ctx.stroke(p1);
+    ctx.strokeStyle = 'rgba(255,220,164,.45)'; ctx.lineWidth = Math.max(1, s * 0.014); ctx.stroke(p2);
+    /* f-holes */
+    [-1, 1].forEach(function(side){
+      const fv = 1.5 + side * 1.30;
+      const e0 = G.pt(0.758, fv - side * 0.04), e1 = G.pt(0.884, fv + side * 0.05);
+      const c1 = G.pt(0.790, fv + side * 0.17), c2 = G.pt(0.850, fv - side * 0.17);
+      ctx.beginPath();
+      ctx.moveTo(e0.x, e0.y);
+      ctx.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, e1.x, e1.y);
+      ctx.strokeStyle = '#2a1308'; ctx.lineWidth = Math.max(2.4, s * 0.072); ctx.lineCap = 'round'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(e0.x, e0.y, Math.max(2.6, s * 0.10), 0, Math.PI * 2); ctx.fillStyle = '#2a1308'; ctx.fill();
+      ctx.beginPath(); ctx.arc(e1.x, e1.y, Math.max(3, s * 0.125), 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(e1.x, e1.y, Math.max(3, s * 0.125) + 1.2, Math.PI * 0.85, Math.PI * 1.7);
+      ctx.strokeStyle = 'rgba(255,217,162,.45)'; ctx.lineWidth = Math.max(1, s * 0.018); ctx.stroke();
+    });
+    /* chinrest (ebony cup on lower bout) */
+    const chC = G.pt(0.940, 3.05);
+    const chRa = 0.047 * along, chRc = 0.95 * s;
+    const chG = ctx.createRadialGradient(chC.x - chRa * 0.3, chC.y - chRc * 0.3, chRa * 0.1, chC.x, chC.y, Math.max(chRa, chRc) * 1.2);
+    chG.addColorStop(0, '#5a566c'); chG.addColorStop(0.4, '#2a2833'); chG.addColorStop(1, '#100f15');
+    ctx.beginPath();
+    if (G.pose === 'landscape') ctx.ellipse(chC.x, chC.y, chRa, chRc, 0.16, 0, Math.PI * 2);
+    else ctx.ellipse(chC.x, chC.y, chRc, chRa, -0.16, 0, Math.PI * 2);
+    ctx.fillStyle = chG; ctx.fill();
+    ctx.strokeStyle = '#0c0b10'; ctx.lineWidth = Math.max(1.5, s * 0.028); ctx.stroke();
+    ctx.beginPath();
+    if (G.pose === 'landscape') ctx.ellipse(chC.x - chRa * 0.06, chC.y - chRc * 0.34, chRa * 0.66, chRc * 0.40, 0.16, Math.PI * 1.02, Math.PI * 1.72);
+    else ctx.ellipse(chC.x - chRc * 0.34, chC.y - chRa * 0.06, chRc * 0.40, chRa * 0.66, -0.16, Math.PI * 1.02, Math.PI * 1.72);
+    ctx.strokeStyle = 'rgba(180,174,208,.55)'; ctx.lineWidth = Math.max(1.2, s * 0.026); ctx.stroke();
+    const scr = G.pt(0.925, 3.52);
+    ctx.beginPath(); ctx.arc(scr.x, scr.y, Math.max(2.2, s * 0.055), 0, Math.PI * 2); ctx.fillStyle = '#e8b85c'; ctx.fill();
+    ctx.strokeStyle = '#8a6420'; ctx.lineWidth = 1; ctx.stroke();
+
+    /* tailpiece (ebony) */
+    const tp = [G.pt(RUV.TAIL0, 1.5 - 1.22), G.pt(RUV.TAIL0 + 0.004, 1.5 + 1.22), G.pt(RUV.TAIL1 - 0.012, 1.5 + 0.52), G.pt(RUV.TAIL1, 1.5 + 0.28), G.pt(RUV.TAIL1, 1.5 - 0.28), G.pt(RUV.TAIL1 - 0.012, 1.5 - 0.52)];
+    const g0 = G.pt(0.9, 0.3), g1 = G.pt(0.9, 2.7);
+    const tg = ctx.createLinearGradient(g0.x, g0.y, g1.x, g1.y);
+    tg.addColorStop(0, '#454253'); tg.addColorStop(0.3, '#1f1d27'); tg.addColorStop(0.7, '#131219'); tg.addColorStop(1, '#34313f');
+    ctx.fillStyle = tg; realLine(ctx, tp); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#0c0b10'; ctx.lineWidth = Math.max(1.5, s * 0.026); ctx.stroke();
+    ctx.strokeStyle = 'rgba(170,166,198,.5)'; ctx.lineWidth = Math.max(1.2, s * 0.022);
+    realLine(ctx, [G.pt(RUV.TAIL0 + 0.01, 1.5 - 0.95), G.pt(RUV.TAIL1 - 0.02, 1.5 - 0.36)]); ctx.stroke();
+    for (let i = 0; i < 4; i++){
+      const av = 1.5 + (i - 1.5) * 0.62;
+      const ap = G.pt(RUV.TAIL0 + 0.008, av);
+      ctx.beginPath(); ctx.arc(ap.x, ap.y, Math.max(2.0, s * 0.05), 0, Math.PI * 2); ctx.fillStyle = '#e8b85c'; ctx.fill();
+      ctx.strokeStyle = '#8a6420'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    const ep = G.pt(RUV.END - 0.004, 1.5);
+    ctx.beginPath(); ctx.arc(ep.x, ep.y, Math.max(3, s * 0.10), 0, Math.PI * 2);
+    ctx.fillStyle = '#1b1a22'; ctx.fill(); ctx.strokeStyle = '#e8b85c'; ctx.lineWidth = Math.max(1.2, s * 0.028); ctx.stroke();
+    ctx.restore();
+  })();
+
+  /* ---------- bridge (maple) ---------- */
+  (function(){
+    const uB = RUV.BRIDGE, du = 0.0068;
+    const v0 = 0.62, v1 = 2.38;
+    const pts = [G.pt(uB - du, v0), G.pt(uB - du + 0.0035, 1.5), G.pt(uB - du, v1), G.pt(uB + du, v1), G.pt(uB + du - 0.0035, 1.5), G.pt(uB + du, v0)];
+    const a = G.pt(uB, v0), b = G.pt(uB, v1);
+    const bg = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    bg.addColorStop(0, '#c69852'); bg.addColorStop(0.3, '#fde7bb'); bg.addColorStop(0.6, '#eac580'); bg.addColorStop(1, '#b98a45');
+    ctx.save(); ctx.shadowColor = 'rgba(60,26,8,.45)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = bg; realLine(ctx, pts); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = '#8a5a22'; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = 'rgba(110,66,22,.55)';
+    [[1.02, 0.07], [1.98, 0.07]].forEach(function(k){
+      const p = G.pt(uB + 0.001, k[0]);
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(2.2, s * k[1]), 0, Math.PI * 2); ctx.fill();
+    });
+    const hh = G.pt(uB + 0.001, 1.5);
+    ctx.beginPath(); ctx.arc(hh.x, hh.y, Math.max(2.2, s * 0.07), 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,246,222,.6)'; ctx.lineWidth = Math.max(1, s * 0.018);
+    realLine(ctx, [G.pt(uB - du + 0.0015, v0 + 0.1), G.pt(uB - du + 0.004, 1.5), G.pt(uB - du + 0.0015, v1 - 0.1)]); ctx.stroke();
+  })();
+
+  /* ---------- fingerboard (ebony) ---------- */
+  (function(){
+    const u0 = RUV.NUT, u1 = RUV.FBEND;
+    const hw0 = 1.66, hw1 = 1.88;
+    const pts = [];
+    const step = 0.004;
+    for (let u = u0; u <= u1 - 0.008; u += step){
+      const t = (u - u0) / (u1 - u0); pts.push(G.pt(u, 1.5 - (hw0 + (hw1 - hw0) * t)));
+    }
+    for (let k = 1; k <= 8; k++){
+      const ang = Math.PI * (1 - k / 9);
+      pts.push(G.pt((u1 - 0.008) + Math.sin(ang) * 0.008, 1.5 + Math.cos(ang) * hw1));
+    }
+    for (let u = u1 - 0.008; u >= u0; u -= step){
+      const t = (u - u0) / (u1 - u0); pts.push(G.pt(u, 1.5 + (hw0 + (hw1 - hw0) * t)));
+    }
+    const a = G.pt(0.4, 1.5 - 1.85), b = G.pt(0.4, 1.5 + 1.85);
+    const eg = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    eg.addColorStop(0, '#4a4856'); eg.addColorStop(0.2, '#2a2832'); eg.addColorStop(0.55, '#14131a'); eg.addColorStop(0.85, '#23212b'); eg.addColorStop(1, '#3a3746');
+    ctx.save(); ctx.shadowColor = 'rgba(40,20,8,.45)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = eg; realLine(ctx, pts); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = '#0c0b10'; ctx.lineWidth = Math.max(1.6, s * 0.028); ctx.stroke();
+    ctx.strokeStyle = 'rgba(196,190,226,.34)'; ctx.lineWidth = Math.max(2, s * 0.065); ctx.lineCap = 'round';
+    realLine(ctx, [G.pt(0.222, 1.5 - 1.18), G.pt(0.568, 1.5 - 1.42)]); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = Math.max(1, s * 0.026);
+    realLine(ctx, [G.pt(0.222, 1.5 + 0.2), G.pt(0.568, 1.5 + 0.1)]); ctx.stroke();
+    /* nut (ivory) */
+    const nb = realBandPts(G, RUV.NUT - 0.006, RUV.NUT + 0.006, 1.83, 1.83, 2);
+    const na = G.pt(RUV.NUT, 1.5 - 1.83), nz = G.pt(RUV.NUT, 1.5 + 1.83);
+    const ng = ctx.createLinearGradient(na.x, na.y, nz.x, nz.y);
+    ng.addColorStop(0, '#d9b37a'); ng.addColorStop(0.4, '#fff6e0'); ng.addColorStop(1, '#c9a268');
+    ctx.fillStyle = ng; realLine(ctx, nb); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 1.4; ctx.stroke();
+  })();
+}
+
+/* ---- dynamic: strings with real vibration waveform ---- */
+function drawRealStrings(ctx, G, now){
+  const s = G.s;
+  const strW = [4.6, 3.9, 3.3, 2.7].map(function(w){ return w * clamp(s / 100, 0.55, 1.15); });
+  for (let i = 0; i < 4; i++){
+    const st = real.voiceState[i];
+    const lv = real.laneLevel[i];
+    const active = lv > 0.06;
+    const f = realEffectiveFinger(i);
+    const semiShow = f ? (S.glissando ? f.semiF : Math.round(f.semiF)) : 0;
+    const stopU = f && semiShow > 0.22 ? realSemiToU(semiShow) : RUV.NUT;
+    const amp = active ? clamp(st.vibAmp, 0, 0.12) : 0;
+    const ph = now * 0.001 * (7 + lv * 4.5) * Math.PI * 2;
+    const N = 26;
+    const pts = [];
+    for (let k = 0; k <= N; k++){
+      const t = k / N;
+      const u = stopU + (RUV.BRIDGE - stopU) * t;
+      let vv = i;
+      if (active){
+        const env = Math.sin(Math.PI * t);
+        const osc = Math.sin(ph) + 0.36 * st.pos * Math.sin(2 * Math.PI * t) * Math.sin(ph * 2.03 + 0.6);
+        vv += amp * env * osc;
+      }
+      pts.push(G.pt(u, vv));
+    }
+    /* glow when sounding */
+    if (active){
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = hexA(TUNING[i].color, 0.72); ctx.lineWidth = strW[i] + 11 + lv * 5;
+      ctx.shadowColor = TUNING[i].color; ctx.shadowBlur = 16 + lv * 12;
+      realLine(ctx, pts); ctx.stroke();
+      ctx.restore();
+    }
+    /* motion-blur ghost of the vibrating string (opposite phase, faint) */
+    if (active && amp > 0.01){
+      const gpts = [];
+      for (let k = 0; k <= N; k++){
+        const t = k / N;
+        const u = stopU + (RUV.BRIDGE - stopU) * t;
+        const env = Math.sin(Math.PI * t);
+        const osc = -Math.sin(ph) + 0.36 * st.pos * Math.sin(2 * Math.PI * t) * Math.sin(ph * 2.03 + 0.6);
+        gpts.push(G.pt(u, i + amp * 0.8 * env * osc));
+      }
+      ctx.save(); ctx.globalAlpha = 0.38;
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = Math.max(1.2, strW[i] * 0.55);
+      realLine(ctx, gpts); ctx.stroke();
+      ctx.restore();
+    }
+    /* metallic string body */
+    const p0 = G.pt(RUV.NUT, i), p1 = G.pt(RUV.BRIDGE, i);
+    const gr = ctx.createLinearGradient(p0.x, p0.y, p1.x, p1.y);
+    gr.addColorStop(0, '#fffdf4'); gr.addColorStop(0.35, '#e9e3d6'); gr.addColorStop(0.72, '#b5afa2'); gr.addColorStop(1, '#f6f1e5');
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = gr; ctx.lineWidth = strW[i]; realLine(ctx, pts); ctx.stroke();
+    /* top highlight */
+    ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = Math.max(1, strW[i] * 0.3);
+    const off = -strW[i] * 0.26;
+    ctx.save(); ctx.translate(0, off); realLine(ctx, pts); ctx.stroke(); ctx.restore();
+    /* string winding from nut to its peg post */
+    const pegU = (i % 2 === 0) ? 0.116 : 0.158;
+    const pegSide = (i < 2) ? -1 : 1;
+    const peg = G.pt(pegU, 1.5 + pegSide * 0.86);
+    const nib = G.pt(RUV.NUT - 0.008, i);
+    ctx.strokeStyle = 'rgba(210,204,190,.85)'; ctx.lineWidth = Math.max(1.1, strW[i] * 0.5);
+    ctx.beginPath(); ctx.moveTo(nib.x, nib.y); ctx.quadraticCurveTo((nib.x + peg.x) / 2, peg.y, peg.x, peg.y); ctx.stroke();
   }
-  /* pressed fingers */
+  /* bridge → tailpiece anchors (drawn over tailpiece) */
+  for (let i = 0; i < 4; i++){
+    const a = G.pt(RUV.BRIDGE, i), b = G.pt(RUV.TAIL0 + 0.007, 1.5 + (i - 1.5) * 0.72);
+    const gr = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+    gr.addColorStop(0, '#f6f1e5'); gr.addColorStop(0.5, '#c9c3b6'); gr.addColorStop(1, '#efe9dc');
+    ctx.strokeStyle = gr; ctx.lineWidth = strW[i] * 0.92; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+  }
+  /* bridge hum glow when any string sounds */
+  const anyLv = Math.max(real.laneLevel[0], real.laneLevel[1], real.laneLevel[2], real.laneLevel[3]);
+  if (anyLv > 0.06){
+    const bp = G.pt(RUV.BRIDGE, 1.5);
+    const gg = ctx.createRadialGradient(bp.x, bp.y, 2, bp.x, bp.y, s * 1.2);
+    gg.addColorStop(0, 'rgba(255,226,160,' + (0.32 * Math.min(1, anyLv)).toFixed(2) + ')'); gg.addColorStop(1, 'rgba(255,226,160,0)');
+    ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(bp.x, bp.y, s * 1.2, 0, Math.PI * 2); ctx.fill();
+  }
+}
+
+/* ---- dynamic: rainbow tapes on fingerboard ---- */
+function drawRealTapes(ctx, G){
+  if (!S.showTapes) return;
+  const s = G.s;
+  const along = realAlong(G);
+  const du = (s * 0.085) / along;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  [2, 3, 4, 5, 7].forEach(function(sem){
+    if (sem > real.range) return;
+    const tape = TAPE_OF_SEMI[sem]; if (!tape) return;
+    const u = realSemiToU(sem);
+    const pts = [G.pt(u - du, 1.5 - 1.82), G.pt(u + du, 1.5 - 1.82), G.pt(u + du, 1.5 + 1.82), G.pt(u - du, 1.5 + 1.82)];
+    ctx.fillStyle = hexA(TAPE_COLORS[tape], 0.34); realLine(ctx, pts); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = hexA(TAPE_COLORS[tape], 0.92); ctx.lineWidth = 1.6; ctx.stroke();
+    const lp = G.pt(u, 1.5 + (tape % 2 ? -2.22 : 2.22));
+    ctx.font = '800 ' + Math.max(8.5, Math.min(13, s * 0.16)) + 'px ' + SANS_FONT;
+    ctx.fillStyle = hexA(TAPE_DARK[tape], 0.95);
+    ctx.fillText(tape + '번', lp.x, lp.y);
+  });
+}
+
+/* ---- dynamic: string labels ---- */
+function drawRealLabels(ctx, G){
+  const s = G.s;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const small = s < 45;
+  for (let i = 0; i < 4; i++){
+    if (G.pose === 'landscape'){
+      const p = G.pt(0.228, i - 0.33);
+      const r = Math.max(6, Math.min(11, s * 0.13));
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fill();
+      ctx.strokeStyle = TUNING[i].color; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.font = '900 ' + Math.max(9, Math.min(14, s * 0.18)) + 'px ' + SANS_FONT;
+      ctx.fillStyle = TUNING[i].color;
+      ctx.fillText(TUNING[i].id, p.x, p.y + 0.5);
+      if (!small){
+        const p2 = G.pt(0.228, i + 0.33);
+        const nm = noteNameD(TUNING[i].open);
+        ctx.font = '800 ' + Math.max(8.5, Math.min(12, s * 0.15)) + 'px ' + SANS_FONT;
+        const tw = Math.max(16, ctx.measureText(nm).width + 10);
+        ctx.fillStyle = 'rgba(255,255,255,.86)';
+        rrPath(ctx, p2.x - tw / 2, p2.y - 8, tw, 16, 8); ctx.fill();
+        ctx.fillStyle = TUNING[i].color;
+        ctx.fillText(nm, p2.x, p2.y + 0.5);
+      }
+    } else {
+      /* portrait: letter pill on the column, note pill a little further down the fingerboard */
+      const p = G.pt(0.234, i);
+      const r = Math.max(6, Math.min(11, s * 0.135));
+      ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255,255,255,.93)'; ctx.fill();
+      ctx.strokeStyle = TUNING[i].color; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.font = '900 ' + Math.max(9, Math.min(14, s * 0.19)) + 'px ' + SANS_FONT;
+      ctx.fillStyle = TUNING[i].color;
+      ctx.fillText(TUNING[i].id, p.x, p.y + 0.5);
+      if (!small){
+        const p2 = G.pt(0.268, i);
+        const nm = noteNameD(TUNING[i].open);
+        ctx.font = '800 ' + Math.max(8.5, Math.min(12, s * 0.15)) + 'px ' + SANS_FONT;
+        const tw = Math.max(16, ctx.measureText(nm).width + 10);
+        ctx.fillStyle = 'rgba(255,255,255,.86)';
+        rrPath(ctx, p2.x - tw / 2, p2.y - 8, tw, 16, 8); ctx.fill();
+        ctx.fillStyle = TUNING[i].color;
+        ctx.fillText(nm, p2.x, p2.y + 0.5);
+      }
+    }
+  }
+}
+
+/* ---- dynamic: guide ring ---- */
+function drawRealGuide(ctx, G, now){
+  const t = guideTarget();
+  if (!t) return;
+  const s = G.s;
+  const p = G.pt(realSemiToU(t.pos.semi), t.pos.string);
+  const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
+  ctx.save();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y, s * 0.42 + pulse * 5, s * 0.36 + pulse * 3, 0, 0, Math.PI * 2);
+  ctx.strokeStyle = 'rgba(255,200,70,' + (0.62 + pulse * 0.36).toFixed(2) + ')'; ctx.lineWidth = 3.6; ctx.setLineDash([7, 5]); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(3, s * 0.08), 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,224,140,.95)'; ctx.fill();
+  ctx.restore();
+}
+
+/* ---- dynamic: pressed fingers ---- */
+function drawRealFingers(ctx, G, now){
+  const s = G.s;
+  const radBase = clamp(s * 0.30, 11, 26);
   real.fingers.forEach(function(f){
     if (f.string == null) return;
     const eff = realEffectiveFinger(f.string) === f;
     const semiShow = S.glissando ? f.semiF : Math.round(f.semiF);
-    const x = realSemiToX(semiShow, g);
-    const y = g.yOf(f.string);
-    const rad = Math.min(17, g.rowH * 0.30) * (eff ? 1 : 0.86);
+    const p = G.pt(realSemiToU(semiShow), f.string);
+    const rad = radBase * (eff ? 1 : 0.86);
     const rnd = Math.round(f.semiF);
     const tape = TAPE_OF_SEMI[rnd] || 0;
     ctx.save();
     ctx.shadowColor = eff ? 'rgba(255,240,200,.95)' : 'rgba(255,255,255,.5)'; ctx.shadowBlur = eff ? 18 : 8;
-    ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2);
-    ctx.fillStyle = tape ? TAPE_COLORS[tape] : (f.semiF < 0.22 ? '#fff6ec' : hexA(TUNING[f.string].color, 0.9));
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = eff ? '#ffffff' : 'rgba(255,255,255,.6)'; ctx.lineWidth = eff ? 3 : 1.6; ctx.stroke();
+    ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2);
+    ctx.fillStyle = tape ? TAPE_COLORS[tape] : (f.semiF < 0.22 ? '#fff6ec' : hexA(TUNING[f.string].color, 0.92));
+    ctx.fill(); ctx.shadowBlur = 0;
+    ctx.strokeStyle = eff ? '#ffffff' : 'rgba(255,255,255,.65)'; ctx.lineWidth = eff ? 3 : 1.6; ctx.stroke();
     if (f.vib){
       const pr = (now % 500) / 500;
-      ctx.beginPath(); ctx.arc(x, y, rad + 4 + pr * 9, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,' + (0.6 * (1 - pr)).toFixed(2) + ')'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad + 4 + pr * 9, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.65 * (1 - pr)).toFixed(2) + ')'; ctx.lineWidth = 2; ctx.stroke();
     }
     ctx.restore();
     const lab = f.semiF < 0.22 ? '열' : (fingerShort(rnd) || '·');
     ctx.fillStyle = tape ? '#ffffff' : '#5b3148';
     ctx.font = '800 ' + Math.round(rad * 0.9) + 'px ' + SANS_FONT;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(lab, x, y + 1);
+    ctx.fillText(lab, p.x, p.y + 1);
     /* note name bubble */
     const nm = noteNameD(TUNING[f.string].open + Math.round(semiShow));
-    ctx.font = '800 ' + Math.max(10, Math.min(13, g.rowH * 0.21)) + 'px ' + SANS_FONT;
+    ctx.font = '800 ' + Math.max(10, Math.min(14, s * 0.19)) + 'px ' + SANS_FONT;
     const tw = ctx.measureText(nm).width + 14;
-    const bx = clamp(x + rad + 6, 4, w - tw - 4);
-    const by = y - g.rowH * 0.33;
-    ctx.fillStyle = eff ? 'rgba(255,250,240,.95)' : 'rgba(255,250,240,.72)';
-    rrPath(ctx, bx, by - 10, tw, 20, 10); ctx.fill();
-    ctx.strokeStyle = tape ? TAPE_COLORS[tape] : hexA(TUNING[f.string].color, 0.8); ctx.lineWidth = 1.4; ctx.stroke();
+    const bx = clamp(p.x + rad + 6, 4, G.w - tw - 4);
+    const by = clamp(p.y - rad - 20, 4, G.h - 24);
+    ctx.fillStyle = eff ? 'rgba(255,250,240,.96)' : 'rgba(255,250,240,.74)';
+    rrPath(ctx, bx, by, tw, 20, 10); ctx.fill();
+    ctx.strokeStyle = tape ? TAPE_COLORS[tape] : hexA(TUNING[f.string].color, 0.85); ctx.lineWidth = 1.5; ctx.stroke();
     ctx.fillStyle = '#5b3148'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(nm, bx + tw / 2, by + 1);
+    ctx.fillText(nm, bx + tw / 2, by + 11);
   });
-  /* sounding note badges (right end) */
+}
+
+/* ---- dynamic: sounding note badges ---- */
+function drawRealBadges(ctx, G){
+  const s = G.s;
   for (let i = 0; i < 4; i++){
     if (real.laneLevel[i] > 0.075){
       const st = real.voiceState[i];
       const nm = noteNameD(Math.round(TUNING[i].open + (st.semi || 0)));
-      ctx.font = '800 ' + Math.max(11, Math.min(15, g.rowH * 0.26)) + 'px ' + SANS_FONT;
-      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = 'rgba(255,246,232,.95)';
-      ctx.fillText(nm + ' ' + (real.dir > 0 ? '∏' : '∨'), w - 10, g.yOf(i) + g.rowH * 0.28);
+      const txt = nm + ' ' + (real.dir > 0 ? '∏' : '∨');
+      ctx.font = '800 ' + Math.max(10, Math.min(14, s * 0.19)) + 'px ' + SANS_FONT;
+      const tw = ctx.measureText(txt).width + 14;
+      const p = G.pt(0.556, i - 0.40);
+      const bx = clamp(p.x - tw / 2, 4, G.w - tw - 4);
+      const by = clamp(p.y - 10, 4, G.h - 24);
+      ctx.fillStyle = 'rgba(255,250,240,.94)'; rrPath(ctx, bx, by, tw, 20, 10); ctx.fill();
+      ctx.strokeStyle = TUNING[i].color; ctx.lineWidth = 1.6; ctx.stroke();
+      ctx.fillStyle = '#5b3148'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(txt, bx + tw / 2, by + 11);
     }
   }
-  /* guide ring */
-  if (t){
-    const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
-    const gx = realSemiToX(t.pos.semi, g), gy = g.yOf(t.pos.string);
+}
+
+/* ---- dynamic: wooden pernambuco bow following the finger ---- */
+function drawRealBowArt(ctx, G, P, now){
+  const bd = real.bowDraw;
+  if (bd.across == null) return;
+  const s = G.s;
+  const acrossSize = G.pose === 'landscape' ? G.h : G.w;
+  const L = acrossSize * 0.455;
+  const lv = Math.max(real.laneLevel[0], real.laneLevel[1], real.laneLevel[2], real.laneLevel[3]);
+  const p = G.pt(bd.u, 1.5 + (bd.across - acrossSize / 2) / s);
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  if (G.pose === 'portrait') ctx.rotate(-Math.PI / 2);
+  const sc = clamp(s / 100, 0.55, 1.15);
+  ctx.globalAlpha = bd.active ? 1 : 0.78;
+  /* shadow */
+  ctx.save(); ctx.translate(7 * sc, 10 * sc); ctx.globalAlpha *= 0.16; ctx.fillStyle = '#3a1a0a';
+  rrPath(ctx, -8 * sc, -L * 0.90, 28 * sc, L * 1.76, 12 * sc); ctx.fill(); ctx.restore();
+  /* hair ribbon */
+  const hairTop = -L * 0.90, hairBot = L * 0.70;
+  const hg = ctx.createLinearGradient(-6 * sc, 0, 6 * sc, 0);
+  hg.addColorStop(0, 'rgba(236,224,204,.96)'); hg.addColorStop(0.5, '#fffdf6'); hg.addColorStop(1, 'rgba(246,236,216,.96)');
+  ctx.fillStyle = hg;
+  ctx.fillRect(-5.5 * sc, hairTop, 11 * sc, hairBot - hairTop);
+  ctx.strokeStyle = 'rgba(190,170,140,.55)'; ctx.lineWidth = 1; ctx.strokeRect(-5.5 * sc, hairTop, 11 * sc, hairBot - hairTop);
+  ctx.strokeStyle = 'rgba(214,196,166,.5)'; ctx.lineWidth = 0.8;
+  for (let k = -2; k <= 2; k++){ ctx.beginPath(); ctx.moveTo(k * 1.9 * sc, hairTop + 4); ctx.lineTo(k * 1.9 * sc, hairBot - 4); ctx.stroke(); }
+  if (lv > 0.06){
+    ctx.save(); ctx.globalAlpha *= Math.min(0.85, 0.25 + lv * 0.55);
+    const rg = ctx.createLinearGradient(0, hairTop, 0, hairBot);
+    rg.addColorStop(0, 'rgba(255,255,255,0)'); rg.addColorStop(0.5, 'rgba(255,255,255,.9)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg; ctx.fillRect(-6 * sc, hairTop, 12 * sc, hairBot - hairTop);
+    ctx.restore();
+  }
+  /* stick (pernambuco, cambered) */
+  ctx.lineCap = 'round';
+  ctx.shadowColor = 'rgba(120,60,20,.4)'; ctx.shadowBlur = 6 * sc;
+  ctx.strokeStyle = '#7a3b16'; ctx.lineWidth = 7.5 * sc;
+  ctx.beginPath(); ctx.moveTo(3 * sc, hairTop - 8 * sc); ctx.quadraticCurveTo(27 * sc, 0, 9 * sc, L * 0.94); ctx.stroke();
+  ctx.shadowBlur = 0;
+  const sg = ctx.createLinearGradient(0, hairTop, 20 * sc, hairBot);
+  sg.addColorStop(0, '#c87834'); sg.addColorStop(0.45, '#9a4a1e'); sg.addColorStop(1, '#6b2f12');
+  ctx.strokeStyle = sg; ctx.lineWidth = 5.2 * sc; ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,206,150,.55)'; ctx.lineWidth = 1.6 * sc;
+  ctx.beginPath(); ctx.moveTo(5 * sc, hairTop); ctx.quadraticCurveTo(23 * sc, 0, 10 * sc, L * 0.9); ctx.stroke();
+  /* tip head (ivory) */
+  ctx.fillStyle = '#fff4e0'; ctx.strokeStyle = '#b89a72'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(-6 * sc, hairTop + 2 * sc); ctx.lineTo(4 * sc, hairTop - 11 * sc); ctx.lineTo(12 * sc, hairTop - 3 * sc); ctx.lineTo(5 * sc, hairTop + 8 * sc); ctx.closePath(); ctx.fill(); ctx.stroke();
+  /* frog (ebony) + silver ferrule + pearl eye + winding */
+  const fy = hairBot - 4 * sc;
+  const fg = ctx.createLinearGradient(0, fy, 24 * sc, fy);
+  fg.addColorStop(0, '#3a3642'); fg.addColorStop(0.5, '#1b1920'); fg.addColorStop(1, '#3f3b49');
+  ctx.fillStyle = fg; ctx.strokeStyle = '#0c0b10'; ctx.lineWidth = 1.2;
+  rrPath(ctx, -6.5 * sc, fy, 23 * sc, 36 * sc, 5 * sc); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(240,232,220,.92)'; rrPath(ctx, -6.5 * sc, fy + 2 * sc, 8 * sc, 32 * sc, 2 * sc); ctx.fill();
+  ctx.beginPath(); ctx.arc(7 * sc, fy + 18 * sc, 4.4 * sc, 0, Math.PI * 2); ctx.fillStyle = '#f4e9f0'; ctx.fill();
+  ctx.strokeStyle = 'rgba(150,120,140,.7)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.strokeStyle = 'rgba(212,196,170,.85)'; ctx.lineWidth = 3 * sc;
+  for (let k = 0; k < 5; k++){ ctx.beginPath(); ctx.moveTo(1 * sc, fy - 6 * sc - k * 4 * sc); ctx.lineTo(10 * sc, fy - 8 * sc - k * 4 * sc); ctx.stroke(); }
+  ctx.restore();
+  /* rosin dust sparkles around the contact point */
+  if (lv > 0.12){
+    const rnd = mulberry32(Math.floor(now / 70));
     ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(gx, gy, Math.min(26, g.rowH * 0.42) + pulse * 5, Math.min(20, g.rowH * 0.32) + pulse * 3, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255,214,110,' + (0.55 + pulse * 0.42).toFixed(2) + ')'; ctx.lineWidth = 3.4; ctx.setLineDash([6, 5]); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.beginPath(); ctx.arc(gx, gy, 5, 0, Math.PI * 2); ctx.fillStyle = 'rgba(255,224,140,.95)'; ctx.fill();
+    for (let k = 0; k < 10; k++){
+      const dx = (rnd() - 0.5) * 30 * sc, dy = (rnd() - 0.5) * 64 * sc;
+      ctx.globalAlpha = 0.3 + rnd() * 0.5;
+      ctx.fillStyle = k % 3 ? '#fffbe9' : '#ffe6a8';
+      ctx.beginPath(); ctx.arc(p.x + dx, p.y + dy, (0.8 + rnd() * 1.8) * sc, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.restore();
   }
 }
-function drawRealBow(now){
-  const w = realBowEl.clientWidth, h = realBowEl.clientHeight;
+
+/* ---- HUD drawn on the bow panel (활 방향 · 강약 · 활 위치) ---- */
+function drawRealHud(ctx, G, P, rect, now, which){
+  if (which !== 'bow') return;
+  const w = rect.w, h = rect.h;
+  const s = G.s;
+  const lvMax = Math.max(real.laneLevel[0], real.laneLevel[1], real.laneLevel[2], real.laneLevel[3]);
+  const dyn = lvMax < 0.06 ? '' : (lvMax < 0.16 ? 'pp' : (lvMax < 0.32 ? 'p' : (lvMax < 0.52 ? 'mp' : (lvMax < 0.74 ? 'mf' : (lvMax < 0.96 ? 'f' : 'ff')))));
+  const dirTxt = real.dir > 0 ? '∏ 내림활' : '∨ 올림활';
+  const flipped = now - real.dirFlipT < 420;
+  ctx.save();
+  /* direction + dynamic pill */
+  const fs = Math.max(10, Math.min(14, s * 0.15));
+  ctx.font = '800 ' + fs + 'px ' + SANS_FONT;
+  ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const label = dirTxt + (dyn ? '  ' + dyn : '');
+  const tw = ctx.measureText(label).width + 22;
+  const px = 10, py = 8;
+  ctx.fillStyle = flipped ? 'rgba(255,236,190,.96)' : 'rgba(255,255,255,.84)';
+  rrPath(ctx, px, py, tw, 26, 13); ctx.fill();
+  ctx.strokeStyle = flipped ? 'rgba(240,160,60,.95)' : 'rgba(210,150,105,.75)'; ctx.lineWidth = flipped ? 2.2 : 1.2; ctx.stroke();
+  ctx.fillStyle = '#7a4326'; ctx.fillText(label, px + 11, py + 14);
+  /* bow position meter */
+  const mw = Math.min(w - 24, 270), mx = 12, my = h - 48;
+  const pg = Math.max(8.5, Math.min(11, s * 0.115));
+  ctx.font = '800 ' + pg + 'px ' + SANS_FONT;
+  ctx.fillStyle = 'rgba(255,255,255,.80)'; rrPath(ctx, mx - 6, my - 6, mw + 12, 34, 12); ctx.fill();
+  ctx.strokeStyle = 'rgba(210,150,105,.55)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = '#8a5a3a'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.fillText('지판(따뜻)', mx, my + 6);
+  ctx.textAlign = 'right'; ctx.fillText('브릿지(쨍)', mx + mw, my + 6);
+  const grad = ctx.createLinearGradient(mx, 0, mx + mw, 0);
+  grad.addColorStop(0, 'rgba(255,196,130,.95)'); grad.addColorStop(1, 'rgba(130,205,255,.95)');
+  ctx.fillStyle = grad; rrPath(ctx, mx, my + 16, mw, 6, 3); ctx.fill();
+  const fx = clamp(real.bowDraw.posFrac, 0, 1);
+  ctx.beginPath(); ctx.arc(mx + fx * mw, my + 19, 6.5, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#d9789a'; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.restore();
+}
+
+/* ---- master draw for real mode ---- */
+function drawRealAll(now, G){
+  const P = realPanels();
+  if (!P.w || !P.h) return;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const key = real.pose + '|' + Math.round(P.w) + 'x' + Math.round(P.h) + '|' + dpr + '|' + S.theme;
+  if (real.cache.key !== key || !real.cache.cv){ realBuildCache(G, P, dpr); real.cache.key = key; }
+  const t0 = real.perfOn ? performance.now() : 0;
+  drawRealPanel(realBoardCtx, realBoardCanvas, realBoardEl, P.board, G, P, now, 'board');
+  const t1 = real.perfOn ? performance.now() : 0;
+  drawRealPanel(realBowCtx, realBowCanvas, realBowEl, P.bow, G, P, now, 'bow');
+  const t2 = real.perfOn ? performance.now() : 0;
+  drawRealFx();
+  const t3 = real.perfOn ? performance.now() : 0;
+  if (real.perfOn){ real.perf.all_board = (real.perf.all_board || 0) + (t1 - t0); real.perf.all_bow = (real.perf.all_bow || 0) + (t2 - t1); real.perf.all_fx = (real.perf.all_fx || 0) + (t3 - t2); real.perf.frames++; }
+}
+function drawRealPanel(ctx, cv, el, rect, G, P, now, which){
+  const w = el.clientWidth, h = el.clientHeight;
   if (!w || !h) return;
-  fitRealCanvas(realBowCanvas, realBowCtx, w, h);
-  const ctx = realBowCtx;
+  let t0 = real.perfOn ? performance.now() : 0, t1 = 0;
+  fitRealCanvas(cv, ctx, w, h);
+  if (real.perfOn){ t1 = performance.now(); real.perf[which + '_fit'] = (real.perf[which + '_fit'] || 0) + (t1 - t0); t0 = t1; }
   ctx.clearRect(0, 0, w, h);
-  const g = realBowGeom();
-  const t = guideTarget();
-  for (let i = 0; i < 4; i++){
-    const x = i * g.laneW;
-    const lv = clamp(real.laneLevel[i], 0, 1.2);
-    ctx.fillStyle = hexA(TUNING[i].color, 0.10 + Math.min(0.45, lv * 0.42 + real.laneFlash[i] * 0.08));
-    rrPath(ctx, x + 3, g.topPad, g.laneW - 6, h - g.topPad - g.botPad, 14); ctx.fill();
-    ctx.strokeStyle = hexA(TUNING[i].color, lv > 0.075 ? 0.92 : 0.45);
-    ctx.lineWidth = lv > 0.075 ? 2.6 : 1.4;
-    rrPath(ctx, x + 3, g.topPad, g.laneW - 6, h - g.topPad - g.botPad, 14); ctx.stroke();
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = TUNING[i].color;
-    ctx.font = '800 ' + Math.max(11, Math.min(15, g.laneW * 0.24)) + 'px ' + SANS_FONT;
-    ctx.fillText(TUNING[i].id + '현', g.xOf(i), g.topPad - 10);
-    ctx.font = '700 ' + Math.max(8, Math.min(10, g.laneW * 0.18)) + 'px ' + SANS_FONT;
-    ctx.fillStyle = 'rgba(91,49,72,.72)';
-    ctx.fillText(noteNameD(TUNING[i].open), g.xOf(i), g.topPad + 14);
-    if (i > 0){
-      ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 5]);
-      ctx.beginPath(); ctx.moveTo(x, g.topPad + 4); ctx.lineTo(x, h - g.botPad - 4); ctx.stroke(); ctx.setLineDash([]);
-    }
-    if (lv > 0.075){
-      ctx.save(); ctx.shadowColor = TUNING[i].color; ctx.shadowBlur = 16;
-      ctx.strokeStyle = hexA(TUNING[i].color, 0.95); ctx.lineWidth = 2.2;
-      rrPath(ctx, x + 3, g.topPad, g.laneW - 6, h - g.topPad - g.botPad, 14); ctx.stroke(); ctx.restore();
-    }
+  if (real.perfOn){ t1 = performance.now(); real.perf[which + '_clear'] = (real.perf[which + '_clear'] || 0) + (t1 - t0); t0 = t1; }
+  const cd = real.cache.dpr;
+  ctx.drawImage(real.cache.cv, rect.x * cd, rect.y * cd, rect.w * cd, rect.h * cd, 0, 0, rect.w, rect.h);
+  if (real.perfOn){ t1 = performance.now(); real.perf[which + '_blit'] = (real.perf[which + '_blit'] || 0) + (t1 - t0); t0 = t1; }
+  ctx.save(); ctx.translate(-rect.x, -rect.y);
+  drawRealStrings(ctx, G, now);
+  if (real.perfOn){ t1 = performance.now(); real.perf[which + '_strings'] = (real.perf[which + '_strings'] || 0) + (t1 - t0); t0 = t1; }
+  if (which === 'board'){
+    drawRealTapes(ctx, G);
+    if (real.perfOn){ t1 = performance.now(); real.perf.board_tapes = (real.perf.board_tapes || 0) + (t1 - t0); t0 = t1; }
+    drawRealLabels(ctx, G);
+    if (real.perfOn){ t1 = performance.now(); real.perf.board_labels = (real.perf.board_labels || 0) + (t1 - t0); t0 = t1; }
+    drawRealGuide(ctx, G, now);
+    drawRealFingers(ctx, G, now);
+    if (real.perfOn){ t1 = performance.now(); real.perf.board_fingers = (real.perf.board_fingers || 0) + (t1 - t0); t0 = t1; }
   }
-  /* guide highlight on target lane */
-  if (t){
-    const pulse = 0.5 + 0.5 * Math.sin(now * 0.006);
-    const lx = t.pos.string * g.laneW;
-    ctx.save();
-    ctx.fillStyle = 'rgba(255,214,110,' + (0.10 + pulse * 0.12).toFixed(2) + ')';
-    rrPath(ctx, lx + 4, g.topPad + 2, g.laneW - 8, h - g.topPad - g.botPad - 4, 14); ctx.fill();
-    ctx.strokeStyle = 'rgba(255,190,60,' + (0.6 + pulse * 0.4).toFixed(2) + ')'; ctx.lineWidth = 3; ctx.setLineDash([7, 5]);
-    rrPath(ctx, lx + 4, g.topPad + 2, g.laneW - 8, h - g.topPad - g.botPad - 4, 14); ctx.stroke(); ctx.setLineDash([]);
-    const cy = g.topPad + (h - g.topPad - g.botPad) * 0.5;
-    ctx.fillStyle = 'rgba(160,96,10,' + (0.55 + pulse * 0.4).toFixed(2) + ')';
-    ctx.font = '800 ' + Math.max(20, Math.min(34, g.laneW * 0.52)) + 'px ' + SANS_FONT;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(t.down ? '∏' : '∨', g.xOf(t.pos.string), cy - 10);
-    ctx.font = '800 ' + Math.max(9.5, Math.min(12, g.laneW * 0.2)) + 'px ' + SANS_FONT;
-    ctx.fillText(t.down ? '내림활' : '올림활', g.xOf(t.pos.string), cy + 16);
-    ctx.restore();
-  }
-  /* active bows */
-  real.bowPtrs.forEach(function(p){
-    const lx = clamp(p.x, 6, w - 6), ly = clamp(p.y, g.topPad + 8, h - g.botPad - 8);
-    const lv = clamp(p.level, 0, 1.2);
-    const dir = p.dir || real.dir;
-    ctx.save();
-    ctx.shadowColor = 'rgba(255,220,170,.95)'; ctx.shadowBlur = 10 + lv * 18;
-    const bh = Math.min(Math.max(30, h - g.topPad - g.botPad - 14), 54 + lv * 26);
-    const hair = ctx.createLinearGradient(lx - 7, 0, lx + 7, 0);
-    hair.addColorStop(0, 'rgba(255,250,236,.92)'); hair.addColorStop(0.5, '#fffdf6'); hair.addColorStop(1, 'rgba(238,222,196,.92)');
-    ctx.fillStyle = hair;
-    rrPath(ctx, lx - 6, ly - bh / 2, 12, bh, 6); ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.strokeStyle = '#8a4a22'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(lx - 11, ly - bh / 2 - 4); ctx.quadraticCurveTo(lx - 17, ly, lx - 11, ly + bh / 2 + 4); ctx.stroke();
-    ctx.strokeStyle = 'rgba(246,196,128,.85)'; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.beginPath(); ctx.arc(lx, ly, 8 + lv * 7, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,230,180,' + (0.35 + lv * 0.4).toFixed(2) + ')'; ctx.fill();
-    ctx.fillStyle = 'rgba(120,64,20,.9)';
-    ctx.font = '800 ' + Math.round(15 + lv * 4) + 'px ' + SANS_FONT;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(dir > 0 ? '∏' : '∨', lx + 20, ly);
-    if (lv > 0.25){
-      for (let k = 0; k < 3; k++){
-        ctx.beginPath();
-        ctx.arc(lx + (Math.random() - 0.5) * 24, ly + (Math.random() - 0.5) * 32, 1 + Math.random() * 1.6, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255,248,225,' + (0.35 + Math.random() * 0.4).toFixed(2) + ')'; ctx.fill();
-      }
-    }
-    ctx.restore();
-  });
+  drawRealBadges(ctx, G);
+  if (which === 'bow') drawRealBowArt(ctx, G, P, now);
+  if (real.perfOn){ t1 = performance.now(); real.perf[which + '_bow'] = (real.perf[which + '_bow'] || 0) + (t1 - t0); t0 = t1; }
+  ctx.restore();
+  drawRealHud(ctx, G, P, rect, now, which);
+  if (real.perfOn){ real.perf[which + '_hud'] = (real.perf[which + '_hud'] || 0) + (performance.now() - t0); }
 }
 function drawRealFx(){
   const w = realWrapEl.clientWidth, h = realWrapEl.clientHeight;
@@ -3560,13 +4277,18 @@ function drawRealFx(){
     const p = real.particles[i];
     const a = 1 - p.life / p.max;
     ctx.globalAlpha = Math.min(1, a * 1.55);
-    ctx.save();
-    ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-    ctx.font = '800 ' + p.size.toFixed(1) + 'px "Noto Sans CJK KR", sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = p.color;
-    ctx.fillText(p.glyph, 0, 0);
-    ctx.restore();
+    if (p.kind === 'rosin'){
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.font = '800 ' + p.size.toFixed(1) + 'px "Noto Sans CJK KR", sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = p.color;
+      ctx.fillText(p.glyph, 0, 0);
+      ctx.restore();
+    }
   }
   ctx.globalAlpha = 1;
 }
@@ -3574,14 +4296,17 @@ function drawRealFx(){
 /* ---- main real-mode update loop ---- */
 function updateReal(dt, now){
   if (!real.active || S.mode !== 'real') return;
-  if (!realBoardEl.clientWidth || !realBoardEl.clientHeight) return;
+  if (!realWrapEl.clientWidth || !realWrapEl.clientHeight) return;
+  const G = realPoseModel();
   real.laneLevel = [0, 0, 0, 0];
+  real.lanePos = [0, 0, 0, 0]; real.lanePosW = [0, 0, 0, 0];
   real.bowPtrs.forEach(function(p){
-    if (!p.demo) p.level *= Math.exp(-dt * 3.6);
+    if (!p.demo) p.level *= Math.exp(-dt * 1.1);   /* 활을 현에 댄 채 잠시 멈춰도 소리가 여운처럼 이어짐 */
     if (p.level < 0.004) p.level = 0;
     p.lanes.forEach(function(ln){
       const lv = p.level * ln.w;
       if (lv > real.laneLevel[ln.lane]) real.laneLevel[ln.lane] = lv;
+      real.lanePos[ln.lane] += p.posFrac * lv; real.lanePosW[ln.lane] += lv;
     });
   });
   let anySounding = false;
@@ -3589,10 +4314,11 @@ function updateReal(dt, now){
     const st = real.voiceState[i];
     const lv = real.laneLevel[i];
     st.level = lv;
+    if (real.lanePosW[i] > 0.001) st.pos = clamp(real.lanePos[i] / real.lanePosW[i], 0, 1);
     const sounding = lv > 0.075;
+    const f = realEffectiveFinger(i);
     if (sounding){
-      anySounding = true;
-      st.silentT = 0;
+      anySounding = true; st.silentT = 0; st.soundT += dt;
       if (!st.voice){
         st.voice = createRealVoice();
         if (st.voice){
@@ -3603,39 +4329,64 @@ function updateReal(dt, now){
       }
       if (st.voice){
         st.voice.setFrequency(st.freq || freqOf(TUNING[i].open), 0.02);
-        const f = realEffectiveFinger(i);
-        if (f && f.vib) st.voice.setVibrato(f.vibCents, f.vibRate); else st.voice.setVibrato(0, 5.7);
-        const bright = clamp(0.34 + lv * 0.46 + (real.dir > 0 ? 0.06 : 0.14), 0, 1);
-        st.voice.setBow(lv, bright, lv);
+        /* vibrato: finger shake first, else delayed natural vibrato */
+        let cents = 0, rate = 5.6;
+        if (f && f.vib){ cents = f.vibCents; rate = f.vibRate; st.natVib = 0; }
+        else {
+          const nat = clamp((st.soundT - 0.34) * 30, 0, 10) * (f ? 1 : 0.65);
+          st.natVib += (nat - st.natVib) * Math.min(1, dt * 3.4);
+          cents = st.natVib; rate = 5.3;
+        }
+        st.vibCents = cents; st.vibRate = rate;
+        st.voice.setVibrato(cents, rate);
+        st.voice.setBowPosition(st.pos);
+        const bright = clamp(0.24 + lv * 0.40 + st.pos * 0.30 + (real.dir > 0 ? 0.04 : 0.10), 0, 1);
+        st.voice.setBow(lv, bright, lv * (0.55 + st.pos * 0.55));
       }
       if (!st.wasSounding){
-        st.wasSounding = true;
-        if (st.voice){ try{ st.voice.attack(1); }catch(e){} }
+        st.wasSounding = true; st.soundT = 0; st.natVib = 0;
+        if (st.voice){ try{ st.voice.setBowPosition(st.pos); st.voice.attack(1); }catch(e){} }
         realNoteStarted(i);
       }
-      if (Math.random() < 0.25 * lv){
-        const g = realBoardGeom(); const o = realOffsets();
-        spawnRealTrail(o.board.x + realSemiToX(S.glissando ? st.semi : Math.round(st.semi), g), o.board.y + g.yOf(i), real.dir, lv);
+      /* visual vibration state (amplitude grows with bow speed, harmonics with bow position) */
+      st.vibAmp = clamp(0.020 + lv * 0.075, 0, 0.115) * (1 - st.pos * 0.16);
+      st.vibRateHz = 7 + lv * 4.5;
+      if (Math.random() < 0.30 * lv){
+        const p = G.pt(realUOfPos(st.pos), i);
+        spawnRealTrail(p.x, p.y, real.dir, lv);
       }
     } else {
+      st.vibAmp += (0 - st.vibAmp) * Math.min(1, dt * 9);
+      st.soundT = 0;
       if (st.voice){
         try{ st.voice.setBow(0.0001, 0.3, 0); st.voice.setVibrato(0); }catch(e){}
         st.silentT += dt;
-        if (st.silentT > 0.75){
-          try{ st.voice.release(); }catch(e){}
-          st.voice = null; st.wasSounding = false;
-        }
+        if (st.silentT > 0.75){ try{ st.voice.release(); }catch(e){} st.voice = null; st.wasSounding = false; }
       } else st.wasSounding = false;
     }
     if (real.laneFlash[i] > 0) real.laneFlash[i] = Math.max(0, real.laneFlash[i] - dt * 3.2);
     if (sounding && real.laneFlash[i] < 0.5) real.laneFlash[i] = Math.min(1, lv + 0.25);
   }
+  /* bow visual follows the active finger */
+  const acrossSize = G.pose === 'landscape' ? G.h : G.w;
+  let bestPtr = null;
+  real.bowPtrs.forEach(function(p){ if (!bestPtr || p.level >= bestPtr.level) bestPtr = p; });
+  if (bestPtr){
+    real.bowDraw.posFrac = bestPtr.posFrac;
+    real.bowDraw.across = bestPtr.strokePx;
+    real.bowDraw.active = true;
+  } else {
+    if (real.bowDraw.across == null) real.bowDraw.across = acrossSize * 0.5;
+    real.bowDraw.across += (acrossSize * 0.5 - real.bowDraw.across) * Math.min(1, dt * 2.2);
+    real.bowDraw.active = now - real.bowActiveT < 600;
+  }
+  real.bowDraw.u = realUOfPos(real.bowDraw.posFrac);
+  const bdp = G.pt(real.bowDraw.u, 1.5 + ((real.bowDraw.across == null ? acrossSize * 0.5 : real.bowDraw.across) - acrossSize / 2) / G.s);
+  real.bowDraw.x = bdp.x; real.bowDraw.y = bdp.y;
   real.sounding = anySounding;
   document.body.classList.toggle('real-sounding', anySounding);
   updateRealParticles(dt);
-  drawRealBoard(now);
-  drawRealBow(now);
-  drawRealFx();
+  drawRealAll(now, G);
 }
 
 /* ---- activate / deactivate / guide text / position ---- */
@@ -3643,6 +4394,9 @@ function realActivate(){
   real.active = true;
   real.hintOff = false;
   if (realBoardHint) realBoardHint.classList.remove('off');
+  realApplyPose(false, true);
+  real.bowDraw.across = null;
+  real.cache.key = '';
   updateRealGuideText();
 }
 function realDeactivate(){
@@ -3652,7 +4406,7 @@ function realDeactivate(){
   for (let i = 0; i < 4; i++){
     const st = real.voiceState[i];
     if (st.voice){ try{ st.voice.release(); }catch(e){} st.voice = null; }
-    st.wasSounding = false; st.level = 0; st.silentT = 0; st.pressed = false;
+    st.wasSounding = false; st.level = 0; st.silentT = 0; st.pressed = false; st.vibAmp = 0; st.soundT = 0; st.natVib = 0;
     st.semi = 0; st.midi = TUNING[i].open; st.freq = freqOf(TUNING[i].open); st.loggedFreq = st.freq;
   }
   real.laneLevel = [0, 0, 0, 0]; real.laneFlash = [0, 0, 0, 0]; real.particles = [];
@@ -3667,7 +4421,7 @@ function updateRealGuideText(){
   if (realGuideChip){
     realGuideChip.textContent = activeG
       ? ('다음: ' + noteNameD(t.midi) + ' · ' + TUNING[t.pos.string].id + '현 ' + fingerText(t.pos.semi) + ' · ' + dirTxt)
-      : (guide.done ? '🎉 완주! 멋져요 서율아' : '🎻 실전 연주 — 왼손 지판 + 오른손 활');
+      : (guide.done ? '🎉 완주! 멋져요 서율아' : '🎻 실전 연주 — 왼손 지판 + 오른손 나무 활');
   }
   if (realBoardGuide){
     realBoardGuide.textContent = activeG
@@ -3685,22 +4439,23 @@ function realSetPos(idx){
 }
 function realCyclePos(){ realSetPos((real.posIdx + 1) % REAL_POS.length); }
 
-/* ---- pointer wiring (board + bow pad) ---- */
+/* ---- pointer wiring (board + bow panels) ---- */
 function bindRealEvents(){
   function local(el, e){ const r = el.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function toWrap(el, lx, ly){ const o = realOffsets(); const isBoard = el === realBoardEl; const pr = isBoard ? o.board : o.bow; return { x: lx + pr.x, y: ly + pr.y }; }
   realBoardEl.addEventListener('pointerdown', function(e){
     if (S.mode !== 'real' || game.active) return;
     if (e.target && e.target.closest && e.target.closest('button')) return;
     e.preventDefault();
     try{ realBoardEl.setPointerCapture(e.pointerId); }catch(err){}
-    const p = local(realBoardEl, e);
-    realFingerDown(e.pointerId, p.x, p.y);
+    const p = local(realBoardEl, e); const w = toWrap(realBoardEl, p.x, p.y);
+    realFingerDown(e.pointerId, w.x, w.y);
   });
   realBoardEl.addEventListener('pointermove', function(e){
     if (S.mode !== 'real') return;
     const f = real.fingers.get(e.pointerId); if (!f) return;
-    const p = local(realBoardEl, e);
-    realFingerMove(f, p.x, p.y);
+    const p = local(realBoardEl, e); const w = toWrap(realBoardEl, p.x, p.y);
+    realFingerMove(f, w.x, w.y);
   });
   function endBoard(e){ const f = real.fingers.get(e.pointerId); if (f) realFingerUp(f); }
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(ev){ realBoardEl.addEventListener(ev, endBoard); });
@@ -3711,23 +4466,25 @@ function bindRealEvents(){
     if (S.mode !== 'real' || game.active) return;
     e.preventDefault();
     try{ realBowEl.setPointerCapture(e.pointerId); }catch(err){}
-    const p = local(realBowEl, e);
-    realBowDown(e.pointerId, p.x, p.y);
+    const p = local(realBowEl, e); const w = toWrap(realBowEl, p.x, p.y);
+    realBowDown(e.pointerId, w.x, w.y);
   });
   realBowEl.addEventListener('pointermove', function(e){
     if (S.mode !== 'real') return;
     const ptr = real.bowPtrs.get(e.pointerId); if (!ptr) return;
-    const p = local(realBowEl, e);
-    realBowMove(ptr, p.x, p.y);
+    const p = local(realBowEl, e); const w = toWrap(realBowEl, p.x, p.y);
+    realBowMove(ptr, w.x, w.y);
   });
   function endBow(e){ const ptr = real.bowPtrs.get(e.pointerId); if (ptr) realBowUp(ptr); }
   ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function(ev){ realBowEl.addEventListener(ev, endBow); });
   window.addEventListener('pointerup', endBow);
   window.addEventListener('pointercancel', endBow);
+  if (realPoseBtn) realPoseBtn.addEventListener('click', realTogglePose);
 }
 
 /* ---- test / automation helpers ---- */
 function realInfo(){
+  const G = realPoseModel();
   const fingers = [];
   real.fingers.forEach(function(f){
     fingers.push({ id: f.id, string: f.string, semi: +f.semiF.toFixed(3), midi: +(TUNING[f.string].open + f.semiF).toFixed(3),
@@ -3739,14 +4496,22 @@ function realInfo(){
     return { string: i, id: TUNING[i].id, pressed: !!f, semi: +(st.semi || 0).toFixed(3), midi: +(st.midi == null ? TUNING[i].open : st.midi).toFixed(3),
       freq: +((st.freq || freqOf(TUNING[i].open))).toFixed(3), laneLevel: +(real.laneLevel[i] || 0).toFixed(3),
       voice: !!st.voice, voiceGain: st.voice ? +(st.voice.gainValue()).toFixed(4) : 0, voiceMidi: st.voice ? +st.voice.midi.toFixed(3) : null,
-      wasSounding: !!st.wasSounding, fingerVib: f ? !!f.vib : false };
+      wasSounding: !!st.wasSounding, fingerVib: f ? !!f.vib : false,
+      pos: +st.pos.toFixed(3), vibCents: +st.vibCents.toFixed(2), vibRate: +st.vibRate.toFixed(2), natVib: +st.natVib.toFixed(2), soundT: +st.soundT.toFixed(2),
+      vibAmp: +st.vibAmp.toFixed(4), vibAmpPx: +(st.vibAmp * G.s).toFixed(2), vibRateHz: +st.vibRateHz.toFixed(2),
+      voiceGraph: (st.voice && st.voice.graph) ? st.voice.graph() : null };
   });
   const bowPointers = [];
   real.bowPtrs.forEach(function(p){
-    bowPointers.push({ id: p.id, x: Math.round(p.x), y: Math.round(p.y), level: +p.level.toFixed(3), dir: p.dir || 0, lanes: p.lanes.map(function(l){ return l.lane; }) });
+    bowPointers.push({ id: p.id, x: Math.round(p.wx), y: Math.round(p.wy), level: +p.level.toFixed(3), dir: p.dir || 0, lanes: p.lanes.map(function(l){ return l.lane; }),
+      posFrac: +p.posFrac.toFixed(3), speed: Math.round(p.speed || 0), strokePx: Math.round(p.strokePx) });
   });
   const t = guideTarget();
+  const lvMax = Math.max(real.laneLevel[0], real.laneLevel[1], real.laneLevel[2], real.laneLevel[3]);
+  const dyn = lvMax < 0.06 ? '' : (lvMax < 0.16 ? 'pp' : (lvMax < 0.32 ? 'p' : (lvMax < 0.52 ? 'mp' : (lvMax < 0.74 ? 'mf' : (lvMax < 0.96 ? 'f' : 'ff')))));
   return { active: real.active, mode: S.mode, range: real.range, posIdx: real.posIdx, posName: REAL_POS[real.posIdx].name,
+    pose: real.pose, poseMode: S.realPose, dirText: real.dir > 0 ? '∏ 내림활' : '∨ 올림활', dynText: dyn,
+    bowDraw: { x: Math.round(real.bowDraw.x), y: Math.round(real.bowDraw.y), cx: Math.round(realWrapEl.getBoundingClientRect().left + real.bowDraw.x), cy: Math.round(realWrapEl.getBoundingClientRect().top + real.bowDraw.y), u: +real.bowDraw.u.toFixed(4), posFrac: +real.bowDraw.posFrac.toFixed(3), active: !!real.bowDraw.active },
     fingers: fingers, strings: strings, bowPointers: bowPointers,
     laneLevel: real.laneLevel.map(function(v){ return +v.toFixed(3); }), dir: real.dir, dirFlips: real.dirFlips,
     soundingCount: strings.filter(function(s){ return s.laneLevel > 0.075; }).length,
@@ -3757,18 +4522,24 @@ function realInfo(){
     glissando: !!S.glissando, pizzAssist: !!S.pizzAssist };
 }
 function realBoardPoint(stringIdx, semi){
-  const r = realBoardEl.getBoundingClientRect(); const g = realBoardGeom();
-  return { x: r.left + realSemiToX(semi, g), y: r.top + g.yOf(clamp(stringIdx | 0, 0, 3)) };
+  const G = realPoseModel();
+  const p = G.pt(realSemiToU(clamp(semi, 0, real.range)), clamp(stringIdx | 0, 0, 3));
+  const wr = realWrapEl.getBoundingClientRect();
+  return { x: wr.left + p.x, y: wr.top + p.y };
 }
-function realBowLanePoint(lane, yFrac){
-  const r = realBowEl.getBoundingClientRect(); const g = realBowGeom();
-  const y = g.topPad + (r.height - g.topPad - g.botPad) * (yFrac == null ? 0.5 : yFrac);
-  return { x: r.left + g.xOf(clamp(lane | 0, 0, 3)), y: r.top + y };
+function realBowLanePoint(lane, frac){
+  const G = realPoseModel();
+  const u = realUOfPos(frac == null ? 0.3 : frac);
+  const p = G.pt(u, clamp(lane | 0, 0, 3));
+  const wr = realWrapEl.getBoundingClientRect();
+  return { x: wr.left + p.x, y: wr.top + p.y };
 }
-function realBowBoundaryPoint(leftLane, yFrac){
-  const r = realBowEl.getBoundingClientRect(); const g = realBowGeom();
-  const y = g.topPad + (r.height - g.topPad - g.botPad) * (yFrac == null ? 0.5 : yFrac);
-  return { x: r.left + g.laneW * (clamp(leftLane | 0, 0, 2) + 1), y: r.top + y };
+function realBowBoundaryPoint(leftLane, frac){
+  const G = realPoseModel();
+  const u = realUOfPos(frac == null ? 0.3 : frac);
+  const p = G.pt(u, clamp(leftLane | 0, 0, 2) + 0.5);
+  const wr = realWrapEl.getBoundingClientRect();
+  return { x: wr.left + p.x, y: wr.top + p.y };
 }
 
 /* =====================================================================
@@ -3817,7 +4588,7 @@ function setMode(m){
   if (m === 'real') realActivate();
   else resizeFx();
   resetNowPlaying();
-  showToast(m === 'bow' ? '🏹 활 긋기 모드! 현 위를 좌우로 그어보세요' : (m === 'real' ? '🎻 실전 연주! 왼손은 지판, 오른손은 활 패드를 움직여 보세요' : '👆 터치 연주 모드! 현을 콕 누르면 소리가 나요'));
+  showToast(m === 'bow' ? '🏹 활 긋기 모드! 현 위를 좌우로 그어보세요' : (m === 'real' ? '🎻 실전 연주! 왼손은 지판, 오른손 나무 활로 현을 그어보세요' : '👆 터치 연주 모드! 현을 콕 누르면 소리가 나요'));
 }
 function setTimbre(t){
   if (!TIMBRE_INFO[t]) return;
@@ -3918,6 +4689,7 @@ function applyAllSettingsToUI(){
   $('#muteBtn').classList.toggle('muted', S.muted);
   [ $('#vol'), $('#setBowSens'), $('#setReverb'), $('#setVolume') ].forEach(paintRange);
   buildViolinUI(); buildPad(); updateGuideUI(); resetNowPlaying(); applyVolume();
+  realApplyPose(false, true);
   if (S.mode === 'real' && !real.active) realActivate();
   if (S.mode !== 'real' && real.active) realDeactivate();
 }
@@ -4048,7 +4820,14 @@ function bindEvents(){
   });
   $$('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ const bd = b.closest('.backdrop'); if (bd) bd.classList.remove('open'); }); });
 
-  window.addEventListener('resize', function(){ resizeFx(); });
+  window.addEventListener('resize', function(){
+    resizeFx();
+    if (S.realPose === 'auto'){ const p = realResolvePose(); if (p !== real.pose) realApplyPose(false, true); }
+    real.cache.key = '';
+  });
+  window.addEventListener('orientationchange', function(){
+    setTimeout(function(){ if (S.realPose === 'auto') realApplyPose(false, true); real.cache.key = ''; }, 120);
+  });
   if (window.ResizeObserver){ try{ new ResizeObserver(function(){ resizeFx(); }).observe(stage); }catch(e){} }
 }
 
@@ -4163,8 +4942,8 @@ function guidePlayAll(silent){
 }
 
 window.__violin = {
-  version: '2.0.0',
-  get state(){ return { theme: S.theme, mode: S.mode, timbre: S.timbre, showTapes: S.showTapes, nameMode: S.nameMode, bowSens: S.bowSens, reverb: S.reverb, volume: S.volume, muted: S.muted, glissando: S.glissando, pizzAssist: S.pizzAssist,
+  version: '3.0.0',
+  get state(){ return { theme: S.theme, mode: S.mode, timbre: S.timbre, showTapes: S.showTapes, nameMode: S.nameMode, bowSens: S.bowSens, reverb: S.reverb, volume: S.volume, muted: S.muted, glissando: S.glissando, pizzAssist: S.pizzAssist, realPose: S.realPose,
     guide: { active: guide.active, done: guide.done, idx: guide.idx, songId: guide.songId, song: curSong() ? curSong().id : null, total: curSong() ? curSong().notes.length : 0 },
     gaming: game.active, gamePhase: game.phase, gameStage: game.stage, voiceCount: voices.size, lastTake: lastTake ? { duration: lastTake.duration, sampleRate: lastTake.sampleRate, samples: lastTake.samples.length } : null,
     recActive: rec.active, recordingSamples: rec.samples }; },
@@ -4181,6 +4960,10 @@ window.__violin = {
   setGlissando, setPizzAssist,
   pressPosition, releasePosition, releaseAll, bowDemo, stopBowDemo,
   realInfo, realBoardPoint, realBowLanePoint, realBowBoundaryPoint, realSetPos, realCyclePos, realPizz,
+  setRealPose(mode){ return realSetPose(mode, true, true); }, toggleRealPose(){ realTogglePose(); return real.pose; }, realPoseInfo,
+  audioGraph(){ return audioGraphInfo(); },
+  realPerf(on){ if (on){ real.perf = { frames: 0 }; real.perfOn = true; return true; } real.perfOn = false; const f = Math.max(1, real.perf.frames); const out = { frames: real.perf.frames }; Object.keys(real.perf).forEach(function(k){ if (k !== 'frames') out[k] = +(real.perf[k] / f).toFixed(2); }); return out; },
+  realVoiceGraph(i){ const st = real.voiceState[clamp(i | 0, 0, 3)]; return (st.voice && st.voice.graph) ? st.voice.graph() : null; },
   realFreqLog(){ return real.freqLog.slice(-200); }, realClearLog(){ real.freqLog.length = 0; },
   quickNote(midi, dur){ ensureAudio(); const v = startVoiceFor(midi, { velocity: 0.95, level: 0.85 }); if (v && v.bowed) setTimeout(function(){ try{ v.release(); }catch(e){} }, dur || 350); else if (v) setTimeout(function(){ try{ v.release(); }catch(e){} }, dur || 350); return !!v; },
   playNoteAt(stringIdx, semi){ return pressPosition(stringIdx, semi, { hold: false, dur: 380 }); },
